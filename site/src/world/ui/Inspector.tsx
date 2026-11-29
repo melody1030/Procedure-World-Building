@@ -126,8 +126,13 @@ function title(kind: string, n: number) {
   return `${kind} ${n + 1}`;
 }
 
-/** What the card says about the selection, or null if it is gone. */
-export function describe(sel: Selection, life: Life | null): { name: string; badges: string[]; why?: string; since?: number; body?: ReactNode } | null {
+/** What the card says about the selection, or null if it is gone; the reason as a sentence. */
+export function describe(sel: Selection, life: Life | null) {
+  const said = facts(sel, life);
+  return said && { ...said, why: said.why && said.why[0].toUpperCase() + said.why.slice(1) };
+}
+
+function facts(sel: Selection, life: Life | null): { name: string; badges: string[]; why?: string; since?: number; body?: ReactNode } | null {
   if (!life) return null;
   if (sel.kind === "person") {
     const p = life.people[sel.index];

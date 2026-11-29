@@ -199,7 +199,7 @@ what is drawn on top. A cyan frame and a badge at the top say you are in it; D a
 
 | The city as it is | In the debug view |
 |---|---|
-| ![The city as it is, in color](site/src/world/screenshots/2026-11-22-debug-before.webp) | ![The same view after pressing D: the city is gray and the layers are in the left panel](site/src/world/screenshots/2026-11-22-debug-gray.webp) |
+| ![The city as it is, in color](site/src/world/screenshots/2026-11-29-debug-before.webp) | ![The same view after pressing D: the city is gray and the layers are in the left panel](site/src/world/screenshots/2026-11-29-debug-gray.webp) |
 
 **Point at the ground** and a card at the mouse says what it is (a lot, a main or side street, a
 verge, the plaza, a park, the river, its bank or open ground) and reads the data under it, from
@@ -217,9 +217,13 @@ or resting, Waiting, On a task, Alarmed), and they are the only color left in th
 Point at one and the card says who it is, what it is doing and why, the same text the inspector
 shows.
 
-| Pointing at the ground: Districts | Pointing at a bus: Agents |
+| Pointing at a building |
+|---|
+| ![A building in the debug view outlined with a dashed yellow box, its card reading its district, use, storeys, height and why it stopped there](site/src/world/screenshots/2026-11-29-debug-building-hover.webp) |
+
+| Pointing at a lot: Districts | Pointing at a van: Agents |
 |---|---|
-| ![The Districts ground color, with a card reading Corporate core and the lot's number and area](site/src/world/screenshots/2026-11-22-debug-districts-hover.webp) | ![At the street, a blue bus with a card reading Bus, route 1, Driving, no one else waiting](site/src/world/screenshots/2026-11-22-debug-agents-hover.webp) |
+| ![The Districts ground color with the buildings hidden: a lot outlined, its card reading its district, area and why](site/src/world/screenshots/2026-11-29-debug-districts-hover.webp) | ![At the street, a blue van with a card reading Driving and why](site/src/world/screenshots/2026-11-29-debug-agents-hover.webp) |
 
 How it is built: [the plan](docs/plans/debug-view-plan.md) · [the development log](site/src/world/README.md#2026-11-20-hover-reading-on-the-ground-debug-view-d1) · [data and layers](docs/techniques/data-and-layers.md)
 

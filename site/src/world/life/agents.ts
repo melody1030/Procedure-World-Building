@@ -155,7 +155,9 @@ export type Need = "thirst" | "rest" | "social" | "home";
 export type Day = "home" | "commute" | "working" | "out" | "homeward";
 /** Needs in order: the more basic first. */
 const NEEDS: Need[] = ["thirst", "rest", "social", "home"];
-const DUE: Record<Need, string> = { thirst: "thirsty", rest: "tired", social: "wants company", home: "time to go home" };
+const DUE: Record<Need, string> = { thirst: "now thirsty", rest: "now tired", social: "now wants company", home: "time to go home" };
+/** What a person was doing, for the reason that follows it. */
+const DONE: Record<Use, string> = { seat: "finished sitting", vending: "got a drink", circle: "finished chatting", shelter: "left the shelter", curb: "left the curb" };
 
 export interface Person {
   x: number;
@@ -238,6 +240,8 @@ export interface Pigeon {
   /** How long (s) in this activity, and why it began. */
   since: number;
   why: string;
+  /** In the air because something frightened it or its flock (not flying to rubbish). */
+  alarmed: boolean;
   /** Ground: time to the next hop or peck; air: time to land. */
   timer: number;
   /** Hop: where to, and how far along (1 is done). */
@@ -461,6 +465,7 @@ export class Life {
       const r = roosts[flock];
       const k = r.spots[Math.floor(this.rng.next() * r.spots.length)];
       this.pigeons.push({
+        alarmed: false,
         x: (k % n) + this.rng.next(),
         z: ((k / n) | 0) + this.rng.next(),
         y: y[k],
@@ -471,7 +476,7 @@ export class Life {
         flock: this.roosts.indexOf(r),
         activity: "ground",
         since: 0,
-        why: "at its roost",
+        why: "resting at its roost",
         timer: this.rng.range(0, 2),
         hop: null,
         hopT: 1,
@@ -486,7 +491,7 @@ export class Life {
       const k = r.spots[Math.floor(this.rng.next() * r.spots.length)];
       const x = (k % n) + 0.5;
       const z = ((k / n) | 0) + 0.5;
-      this.cats.push({ x, z, y: y[k], heading: this.rng.range(0, Math.PI * 2), homeX: r.x, homeZ: r.z, activity: "prowl", stage: "stalk", since: 0, why: "out prowling", timer: this.rng.range(2, 6), prey: -1, speed: 0, phase: 0, color: this.rng.pick(CATS) });
+      this.cats.push({ x, z, y: y[k], heading: this.rng.range(0, Math.PI * 2), homeX: r.x, homeZ: r.z, activity: "prowl", stage: "stalk", since: 0, why: "prowling around its home spot", timer: this.rng.range(2, 6), prey: -1, speed: 0, phase: 0, color: this.rng.pick(CATS) });
     }
   }
 
@@ -537,7 +542,7 @@ export class Life {
       r.lure = pile;
       // Up, to fly to the pile (or home again).
       const one = this.pigeons.find((b) => b.flock === i && b.activity === "ground");
-      if (one) this.alarm(one, pile ? "a pile of rubbish" : "the rubbish was cleared", Infinity);
+      if (one) this.alarm(one, pile ? "flying to a pile of rubbish" : "the rubbish was cleared away", Infinity, false);
     }
   }
 
@@ -557,7 +562,7 @@ export class Life {
       use: null,
       motion: "stand",
       since: 0,
-      why: "out for a stroll",
+      why: "taking a stroll",
       goal: `stroll${r.int(0, STROLLS - 1)}`,
       need: null,
       needs: { thirst: r.range(0, 0.5), rest: r.range(0, 0.6), social: r.range(0, 0.6), home: r.range(0, 0.5) },
@@ -729,17 +734,17 @@ export class Life {
     const r = this.rng.next();
     if (u < START.home) {
       p.day = "homeward";
-      this.enter(p, p.home, "at home");
+      this.enter(p, p.home, "staying at home");
       p.left *= r;
     } else if (u < START.home + START.work) {
       p.day = "commute";
-      this.enter(p, p.job, "at work");
+      this.enter(p, p.job, "working");
       p.left *= r;
     } else if (u < START.home + START.work + START.commute) {
       // On the way: just out of the door it comes from.
       this.emerge(p, p.home);
       p.day = "commute";
-      this.trip(p, p.job, "off to work");
+      this.trip(p, p.job, "leaving home for work");
     } else if (u < START.home + START.work + START.commute + START.out) {
       this.emerge(p, p.job);
       p.day = "out";
@@ -749,7 +754,7 @@ export class Life {
       this.decide(p, "out after work");
     } else {
       this.emerge(p, p.job);
-      this.goHome(p, "going home");
+      this.goHome(p, "work is over, going home");
     }
   }
 
@@ -761,7 +766,7 @@ export class Life {
     if (p.day === "home") {
       this.emerge(p, p.home);
       p.day = "commute";
-      this.trip(p, p.job, "time for work");
+      this.trip(p, p.job, "time to leave for work");
     } else if (p.day === "working") {
       this.emerge(p, p.job);
       p.day = "out";
@@ -770,7 +775,7 @@ export class Life {
         // A break: out to the nearest drink, seat or circle (whichever it wants most), then back.
         p.left = BREAK;
         this.wantOne(p);
-        this.decide(p, "a break");
+        this.decide(p, "taking a break");
       } else {
         // After work: out for a drink, a seat or company first (most do), then home.
         p.left = OUT_AFTER;
@@ -789,7 +794,7 @@ export class Life {
     if (p.pause) {
       p.day = "commute";
       p.back = true;
-      this.trip(p, p.job, "the break is over");
+      this.trip(p, p.job, "the break is over, back to work");
     } else this.goHome(p, "time to go home");
   }
 
@@ -1087,7 +1092,7 @@ export class Life {
         if (st.bus && this.traffic.open(st.bus) && st.bus.riders.length < BUS_SEATS) {
           p.vehicle = st.bus;
           this.startLeg(p, "door", "the bus is here");
-        } else if (p.timer <= 0 && (p.timer <= -BUS_COMING || this.traffic.busDue(st) > BUS_DUE)) this.giveUp(p, "no bus came");
+        } else if (p.timer <= 0 && (p.timer <= -BUS_COMING || this.traffic.busDue(st) > BUS_DUE)) this.giveUp(p, "the bus never came");
         return;
       }
       case "curb": {
@@ -1114,10 +1119,10 @@ export class Life {
     if (p.need) p.needs[p.need] = 0;
     if (p.use === "seat") {
       p.seat!.taken = false;
-      this.startLeg(p, "off", "rested");
+      this.startLeg(p, "off", "rested, getting up");
       return;
     }
-    this.decide(p, `done at the ${p.use}`);
+    this.decide(p, p.use ? DONE[p.use] : "finished");
   }
 
   private walking(p: Person, dt: number) {
@@ -1139,7 +1144,7 @@ export class Life {
         if (this.straight(p, d.x, d.z, v.y, dt)) {
           leave(p);
           p.fare = null;
-          into(p, "ride", "got on");
+          into(p, "ride", "boarded");
           this.traffic.board(v, p);
         }
         return;
@@ -1154,13 +1159,13 @@ export class Life {
         // field, if it walked on from a full one), straight for the last steps.
         const d = Math.hypot(tx - p.x, tz - p.z);
         const next = d > 3 ? this.seatStep(p, s.k) : -1;
-        if (d < 0.5) this.startLeg(p, "onto", "at the seat");
+        if (d < 0.5) this.startLeg(p, "onto", "reached the seat");
         else if (p.timer <= 0) {
           // Can't get there: rest later.
           s.taken = false;
           p.seat = null;
           p.needs.rest *= 0.5;
-          this.decide(p, "could not reach the seat");
+          this.decide(p, "couldn't reach the seat");
         } else if (next >= 0) {
           const nx = (next % n) + 0.5 - p.x;
           const nz = ((next / n) | 0) + 0.5 - p.z;
@@ -1174,14 +1179,14 @@ export class Life {
         if (this.straight(p, s.x, s.z, s.y, dt)) {
           p.y = s.y;
           p.heading = s.heading;
-          this.startUse(p, "seat", this.rng.range(20, 60), "sat down");
+          this.startUse(p, "seat", this.rng.range(20, 60), "sitting down for a rest");
         }
         return;
       case "off":
         // Up, and back onto the path.
         if (this.straight(p, tx, tz, this.map.y[s.k], dt)) {
           p.seat = null;
-          this.decide(p, "got up");
+          this.decide(p, "got up from the seat");
         }
         return;
     }
@@ -1214,7 +1219,7 @@ export class Life {
           p.tries = 0;
           return;
         }
-        this.enter(p, p.dest, here === FAR ? "could not get there on foot: went in nearby" : near ? this.arrived(p) : "went in next door");
+        this.enter(p, p.dest, here === FAR ? "couldn't get there on foot, so went in nearby" : near ? this.arrived(p) : "went in next door");
       } else this.reach(p, here === FAR);
       // Nowhere it wants to go can be reached from here: wander.
       if (p.goal === "wander") this.wander(p, dt);
@@ -1258,12 +1263,12 @@ export class Life {
       if (++p.tries > TRIES) {
         // On the way somewhere it must go: in at the nearest door (it is lost in the crowd).
         if (p.dest >= 0) {
-          this.enter(p, p.dest, "stuck in the crowd: went in nearby");
+          this.enter(p, p.dest, "stuck in a crowd, so went in nearby");
           return;
         }
         // Put the need off, and go somewhere else.
         if (p.need) p.needs[p.need] *= 0.5;
-        this.stroll(p, "stuck: going elsewhere");
+        this.stroll(p, "stuck, so going somewhere else");
         return;
       }
     }
@@ -1272,7 +1277,7 @@ export class Life {
 
   /** Why it went in, at its own door. */
   private arrived(p: Person) {
-    return p.day === "commute" ? (p.back ? "back from the break" : "arrived at work") : "home";
+    return p.day === "commute" ? (p.back ? "back from the break" : "arrived at work") : "arrived home";
   }
 
   /**
@@ -1499,13 +1504,13 @@ export class Life {
       return;
     }
     if (!lost && !p.need && this.doneForTheDay(p)) {
-      this.goHome(p, "strolled there: going home");
+      this.goHome(p, "finished the stroll, going home");
       return;
     }
     if (lost || !p.need) {
       // Unreachable from here (across the river, say): put the need off and stroll somewhere reachable.
       if (lost && p.need) p.needs[p.need] *= 0.3;
-      this.stroll(p, lost ? "can't get there from here" : "strolled there");
+      this.stroll(p, lost ? "can't get there from here" : "finished a stroll");
       return;
     }
     switch (p.need) {
@@ -1534,13 +1539,13 @@ export class Life {
         }
         if (!best) {
           p.needs.rest *= 0.5;
-          this.decide(p, "every seat taken");
+          this.decide(p, "every seat is taken");
           return;
         }
         best.taken = true;
         p.seat = best;
         p.timer = 8 + (2 * Math.hypot(best.x - p.x, best.z - p.z)) / p.speed;
-        this.startLeg(p, "front", "every seat taken: on to a free one");
+        this.startLeg(p, "front", "that seat is taken, trying another");
         return;
       }
       case "thirst": {
@@ -1553,10 +1558,10 @@ export class Life {
         // A full circle already: on, and try later.
         if (this.near(p.x, p.z, 8, this.around).filter(talking).length >= GROUP) {
           p.needs.social *= 0.6;
-          this.stroll(p, "the circle is full");
+          this.stroll(p, "no room in that group");
           return;
         }
-        this.startUse(p, "circle", this.rng.range(15, 45), "joined a circle");
+        this.startUse(p, "circle", this.rng.range(15, 45), "chatting with others");
         return;
     }
   }
@@ -1564,21 +1569,21 @@ export class Life {
   /** On a trip, at the shelter or the curb: wait for the bus (if it goes that way) or hail a taxi. */
   private reachRide(p: Person, lost: boolean) {
     if (lost) {
-      this.walkOn(p, p.ride === "bus" ? "no shelter it can get to: walking" : "no curb it can get to: walking");
+      this.walkOn(p, p.ride === "bus" ? "can't reach a bus shelter, so walking" : "can't reach the curb, so walking");
       return;
     }
     if (p.ride === "bus") {
       const st = this.traffic.stops.reduce((a, b) => (Math.hypot(a.x - p.x, a.z - p.z) < Math.hypot(b.x - p.x, b.z - p.z) ? a : b));
       if (Math.hypot(st.x - p.x, st.z - p.z) >= 12) {
-        this.giveUp(p, "no shelter here");
+        this.giveUp(p, "there is no bus shelter here");
         return;
       }
       if (this.bestStop(st.route, p.dest) === st) {
-        this.giveUp(p, "the bus from here doesn't go that way");
+        this.giveUp(p, "no bus from here goes that way");
         return;
       }
       if (this.traffic.busDue(st) > BUS_DUE) {
-        this.giveUp(p, "no bus coming soon");
+        this.giveUp(p, "no bus is coming soon");
         return;
       }
       p.stop = st;
@@ -1589,11 +1594,11 @@ export class Life {
     const B = this.city.buildings[p.dest];
     const f = this.traffic.hail(p, { x: B.x, z: B.z });
     if (!f) {
-      this.giveUp(p, "no taxi to hail");
+      this.giveUp(p, "there is no free taxi");
       return;
     }
     p.fare = f;
-    this.startUse(p, "curb", TAXI_WAIT, "hailed a taxi");
+    this.startUse(p, "curb", TAXI_WAIT, "hailing a taxi");
   }
 
   /** No ride after all: on foot the rest of the way. */
@@ -1605,22 +1610,22 @@ export class Life {
       this.stroll(p, why);
       return;
     }
-    this.walkOn(p, `${why}: walking`);
+    this.walkOn(p, `${why}, so walking`);
   }
 
   /** A rider gets off at (x, z) and walks on from there. */
   private alight(p: Person, x: number, z: number, heading: number) {
     const k = nearestWalk(this.map, x, z, 6);
     if (k < 0) {
-      if (p.dest >= 0) this.enter(p, p.dest, "got off where there is no path: went in");
+      if (p.dest >= 0) this.enter(p, p.dest, "got off with no path from there, so went inside");
       return;
     }
     const { n, y } = this.map;
     Object.assign(p, { x: (k % n) + 0.5, z: ((k / n) | 0) + 0.5, y: y[k], heading, vehicle: null, stop: null, fare: null, cross: 0 });
-    if (p.dest >= 0) this.walkOn(p, "got off: walking on");
+    if (p.dest >= 0) this.walkOn(p, "got off, walking the rest of the way");
     else {
       p.ride = "door";
-      this.decide(p, "got off");
+      this.decide(p, "got off the ride");
     }
   }
 
@@ -1681,7 +1686,7 @@ export class Life {
     // People walking by scare it off.
     const person = this.near(c.x, c.z, 6, this.around).find((p) => p.moving);
     if (person && c.activity !== "flee") {
-      into(c, "flee", "a person came by");
+      into(c, "flee", "running from a person");
       c.timer = this.rng.range(1.5, 3);
       c.heading = Math.atan2(c.x - person.x, c.z - person.z);
     }
@@ -1689,14 +1694,14 @@ export class Life {
     switch (c.activity) {
       case "rest":
         if (c.timer <= 0) {
-          into(c, "prowl", "rested");
+          into(c, "prowl", "done resting, prowling again");
           c.timer = this.rng.range(4, 10);
         }
         break;
       case "flee":
         speed = 9;
         if (c.timer <= 0) {
-          into(c, "rest", "safe again");
+          into(c, "rest", "safe again, resting");
           c.timer = this.rng.range(5, 15);
         }
         break;
@@ -1713,7 +1718,7 @@ export class Life {
         if (Math.hypot(c.x - c.homeX, c.z - c.homeZ) > RANGE) c.heading = turn(c.heading, Math.atan2(c.homeX - c.x, c.homeZ - c.z), dt * 2);
         const prey = this.spot(c);
         if (prey >= 0) {
-          into(c, "hunt", "saw a pigeon");
+          into(c, "hunt", "spotted a pigeon and is hunting it");
           c.stage = "stalk";
           c.prey = prey;
         }
@@ -1723,7 +1728,7 @@ export class Life {
         const b = this.pigeons[c.prey];
         if (!b || b.activity !== "ground" || (c.stage === "stalk" && !this.sees(c, b))) {
           // Gone up (or out of sight): sit and wash.
-          into(c, "rest", b && b.activity !== "ground" ? (c.stage === "sprint" ? "missed: the pigeon flew off" : "the pigeon flew off") : "lost sight of it");
+          into(c, "rest", b && b.activity !== "ground" ? (c.stage === "sprint" ? "missed: the pigeon flew off" : "the pigeon flew away") : "lost sight of the pigeon");
           c.timer = this.rng.range(8, 20);
           break;
         }
@@ -1795,7 +1800,7 @@ export class Life {
       });
       const vehicle = !person && !cat && this.traffic.passing(b.x, b.z, 4);
       if (person || cat || vehicle) {
-        this.alarm(b, person ? "a person came close" : cat ? "a cat came close" : "a vehicle went by");
+        this.alarm(b, person ? "startled by a person" : cat ? "startled by a cat" : "startled by a vehicle");
         return;
       }
       b.timer -= dt;
@@ -1861,7 +1866,7 @@ export class Life {
     }
     const ground = y[Math.min(n - 1, Math.max(0, b.z | 0)) * n + Math.min(n - 1, Math.max(0, b.x | 0))];
     b.timer -= dt;
-    if (b.activity === "fly" && b.timer <= 0 && r.quiet > 4) into(b, "land", "quiet again");
+    if (b.activity === "fly" && b.timer <= 0 && r.quiet > 4) into(b, "land", "all quiet, coming down");
     if (b.activity === "land") {
       // Down to a free spot on the roost.
       if (!b.hop) {
@@ -1875,7 +1880,7 @@ export class Life {
       const d = Math.hypot(dx, dy, dz);
       if (d < 1.2) {
         Object.assign(b, { x: tx, z: tz, y: ty, vx: 0, vy: 0, vz: 0, hop: null, hopT: 1, timer: this.rng.range(1, 3) });
-        into(b, "ground", "landed");
+        into(b, "ground", "landed, pecking at the ground");
         return;
       }
       const want = Math.min(FLY[0], d * 1.5 + 2);
@@ -1909,11 +1914,12 @@ export class Life {
   }
 
   /** Puts a pigeon up, and with it every grounded one of its flock near enough to see it go. */
-  private alarm(b: Pigeon, why: string, reach = 14) {
+  private alarm(b: Pigeon, why: string, reach = 14, frightened = true) {
     const r = this.roosts[b.flock];
     r.quiet = 0;
     const up = (o: Pigeon, why: string) => {
       into(o, "fly", why);
+      o.alarmed = frightened;
       o.hop = null;
       o.vx = this.rng.range(-4, 4);
       o.vz = this.rng.range(-4, 4);
@@ -1921,7 +1927,7 @@ export class Life {
       o.timer = this.rng.range(5, 14);
     };
     up(b, why);
-    for (const o of this.pigeons) if (o.activity === "ground" && o.flock === b.flock && Math.hypot(o.x - b.x, o.z - b.z) < reach) up(o, "the flock went up");
+    for (const o of this.pigeons) if (o.activity === "ground" && o.flock === b.flock && Math.hypot(o.x - b.x, o.z - b.z) < reach) up(o, frightened ? "took off with its startled flock" : why);
   }
 
   private roof(x: number, z: number) {

@@ -2232,3 +2232,15 @@ view the city shows with no tint, as before.
 - Under Districts, ground with no district (streets, river, plaza) keeps its own rows rather than
   reading "None".
 
+## 2026-11-29: Small fixes before recording
+
+- **Reasons read as sentences.** What a card says about someone ("out already", "full", "got up")
+  now says what happened ("On the road since the city opened", "Leaving the stop: the bus is
+  full"); the first letter is capitalized where the card is made (`ui/Inspector.tsx`).
+- **Pigeons can be Alarmed.** The Agents lens guessed it from the words of the reason, which none
+  matched; a pigeon now carries `alarmed`, set when something frightens it or its flock.
+- **The tour** was walked through, all six steps. Its debug step mentions buildings, and starting
+  it from the shortcuts sheet leaves the debug view first (the Build step is not there in it).
+- **Screenshots** of the debug view retaken (the old ones still showed None and Frontage), with a
+  building's card.
+

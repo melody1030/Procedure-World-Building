@@ -27,8 +27,8 @@ export function personState(p: Person): number {
 
 export function pigeonState(b: Pigeon): number {
   if (b.activity === "ground") return USING;
-  // In the air: scared off (a person, a vehicle, a cat, or its flock) or just flying about.
-  return /startl|scar|alarm|flush|fled|flee/i.test(b.why) ? ALARMED : MOVING;
+  // In the air: frightened off (a person, a vehicle, a cat, or its flock) or flying to rubbish.
+  return b.alarmed ? ALARMED : MOVING;
 }
 
 export function catState(c: Cat): number {

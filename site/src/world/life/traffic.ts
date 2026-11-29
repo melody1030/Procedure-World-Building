@@ -333,7 +333,7 @@ export class Traffic {
     for (const kind of fleet) {
       const v = this.vehicle(kind);
       // Taxis on the main part, where the people hailing them are.
-      if (!this.place(v, this.lanes(kind === "taxi" ? this.main : -1))) into(v, "off", "no room on the lanes");
+      if (!this.place(v, this.lanes(kind === "taxi" ? this.main : -1))) into(v, "off", "waiting off the road: the lanes are full");
       this.vehicles.push(v);
     }
     // Buses: spread out round their routes.
@@ -343,7 +343,7 @@ export class Traffic {
         v.color = r.color;
         v.route = i;
         const at = Math.floor((b / count.buses) * r.segs.length);
-        if (!this.placeOnRoute(v, at)) into(v, "off", "no room on its route");
+        if (!this.placeOnRoute(v, at)) into(v, "off", "waiting off the road: no room on its route");
         this.vehicles.push(v);
       }
     });
@@ -769,7 +769,7 @@ export class Traffic {
       activity: "drive",
       limit: "free",
       since: 0,
-      why: "out already",
+      why: "on the road since the city opened",
       timer: 0,
       granted: -1,
       holds: -1,
@@ -1057,7 +1057,7 @@ export class Traffic {
       if ((v.timer -= dt) <= 0) {
         if (!this.respawn(v)) v.timer = 2;
         else {
-          v.why = "back on the island";
+          v.why = "drove back onto the island";
           if ((v.kind === "taxi" || v.kind === "truck") && v.halt) {
             // Towed with a fare aboard (or on a round): on to where it was going.
             const route = this.path(v.seg, v.s, v.halt.seg, v.halt.s, true, v.kind === "truck");
@@ -1217,7 +1217,7 @@ export class Traffic {
       this.release(v);
       this.leaveQueue(v);
       if (v.fare && !v.riders.length) this.cancel(v.fare);
-      into(v, "off", `towed: held up ${TOW} s`);
+      into(v, "off", `towed away after being stuck for ${TOW} s`);
       v.timer = 1;
       return;
     }
@@ -1288,13 +1288,13 @@ export class Traffic {
       if (go) {
         st.bus = null;
         this.toNextStop(v);
-        why = v.riders.length >= BUS_SEATS ? "full" : st.queue.length ? "kept waiting long enough" : "no one else waiting";
+        why = v.riders.length >= BUS_SEATS ? "leaving the stop: the bus is full" : st.queue.length ? "leaving the stop: it has waited long enough" : "leaving the stop: nobody else is waiting";
       }
     } else if (h.kind === "pickup") {
       const f = v.fare;
       if (!f) {
         go = true;
-        why = "the fare gave up";
+        why = "the passenger gave up waiting";
       }
       else if (v.riders.length) {
         // Aboard: where they are going (the lane nearest it), or somewhere else in the city.
@@ -1307,7 +1307,7 @@ export class Traffic {
         const route = this.path(v.seg, v.s, to, s, true);
         this.fares.splice(this.fares.indexOf(f), 1);
         v.task = "carry";
-        why = "the fare is aboard";
+        why = "taking its passenger where they are going";
         if (route) {
           this.reroute(v, route);
           v.halt = { seg: to, s, kind: "drop" };
@@ -1322,7 +1322,7 @@ export class Traffic {
       go = v.since > (h.kind === "bin" ? LOAD_TIME : UNLOAD_TIME);
       if (go) {
         v.halt = null;
-        why = h.kind === "bin" ? "emptied the bin" : "unloaded";
+        why = h.kind === "bin" ? "emptied the bin and moved on" : "unloaded at the incinerator";
       }
     } else {
       go = v.since > 2;
@@ -1330,7 +1330,7 @@ export class Traffic {
         v.halt = null;
         v.fare = null;
         v.task = "cruise";
-        why = "dropped the fare off";
+        why = "dropped its passenger off";
       }
     }
     if (go) into(v, "drive", why);
@@ -1464,7 +1464,7 @@ export class Traffic {
       v.fare = null;
       v.halt = null;
       v.task = "cruise";
-      if (v.activity === "stand") into(v, "drive", "the fare never came");
+      if (v.activity === "stand") into(v, "drive", "the passenger never came");
     }
     f.taxi = null;
     f.ready = false;
@@ -1689,10 +1689,10 @@ function closest(a: P2[], b: P2[]) {
 
 /** Into an activity, saying why. */
 const STAND_WHY: Record<Halt["kind"], string> = {
-  stop: "at its stop",
-  pickup: "at the fare's curb",
-  drop: "dropping off",
-  bin: "at a bin",
+  stop: "stopped at a bus shelter",
+  pickup: "waiting at the curb for its passenger",
+  drop: "letting its passenger out",
+  bin: "emptying a bin",
   unload: "unloading at the incinerator",
   depot: "parked at the depot",
 };

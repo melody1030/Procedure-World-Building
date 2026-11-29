@@ -224,16 +224,16 @@ export class Waste {
     let next: Bin | null = null;
     for (const b of this.bins) if (b.side === r.side && !b.truck && (b.fill >= HALF || b.pile) && (!next || b.fill > next.fill)) next = b;
     if (r.load >= CAPACITY - 0.5 || (!next && r.load > 0)) {
-      if (!this.traffic.send(v, depot, "unload", "haul", r.load >= CAPACITY - 0.5 ? "full" : "no bin on its side past half")) this.park(r);
+      if (!this.traffic.send(v, depot, "unload", "haul", r.load >= CAPACITY - 0.5 ? "full: taking the load to the incinerator" : "no other bin needs emptying: taking the load to the incinerator")) this.park(r);
     } else if (next) this.collect(r, next);
     else if (!parked) {
       const at = this.traffic.at(this.traffic.segs[depot.seg], depot.s);
-      if (Math.hypot(at.x - v.x, at.z - v.z) < AT_DEPOT || !this.traffic.send(v, depot, "depot", "depot", "nothing to collect")) this.park(r);
+      if (Math.hypot(at.x - v.x, at.z - v.z) < AT_DEPOT || !this.traffic.send(v, depot, "depot", "depot", "nothing left to collect: going back to the depot")) this.park(r);
     }
   }
 
   private collect(r: Round, bin: Bin) {
-    if (!this.traffic.send(r.v, bin.spot, "bin", "collect", bin.pile ? "a bin spilled" : `a bin ${Math.round(bin.fill * 100)}% full`)) return;
+    if (!this.traffic.send(r.v, bin.spot, "bin", "collect", bin.pile ? "going to a bin that spilled over" : `going to a bin that is ${Math.round(bin.fill * 100)}% full`)) return;
     bin.truck = r.v;
     r.bin = bin;
   }

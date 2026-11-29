@@ -243,7 +243,11 @@ export default function WorldPage() {
       <DebugMarks on={debug} scale={UI_SCALE} />
       {debug && <HoverCard view={viewRef.current} terrain={terrain} zoning={zoning} plans={plans} tint={state.groundTint} scale={UI_SCALE} life={life} />}
       {/* Outside the zoom: a modal dialog in the top layer takes clicks in the wrong place under it. */}
-      <HelpDialog open={helpOpen} onClose={() => setHelpOpen(false)} onTour={() => setTouring(true)} />
+      <HelpDialog open={helpOpen} onClose={() => setHelpOpen(false)} onTour={() => {
+        // The tour starts from the city as it is: its Build step is not there in the debug view.
+        setDebug(false);
+        setTouring(true);
+      }} />
     </div>
   );
 }

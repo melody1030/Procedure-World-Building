@@ -64,7 +64,7 @@ const STEPS: Step[] = [
   {
     target: '[aria-keyshortcuts="D"]',
     title: "Debug view",
-    text: "Press D and the city goes gray. Pick a ground color, or Agents to color everyone by what they are doing, then point at the ground or at anyone to read what and why.",
+    text: "Press D and the city goes gray. Pick a ground color, or Agents to color everyone by what they are doing, then point at the ground, a building or anyone to read what it is and why.",
   },
   {
     target: null,
