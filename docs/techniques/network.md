@@ -162,5 +162,8 @@ before).
 
 - [WaveFunctionCollapse](https://github.com/mxgmn/WaveFunctionCollapse) (Maxim Gumin): the original algorithm
 - [Infinite procedurally generated city with the Wave Function Collapse algorithm](https://marian42.github.io/article/wfc/) (marian42): a city built from tiles by WFC, with backtracking
+- [Procedural modeling of cities](https://history.siggraph.org/?p=116923) (Parish and Müller, SIGGRAPH 2001): street growth with global goals and local constraints
+- [Interactive procedural street modeling](https://web.engr.oregonstate.edu/~zhange/images/street_sig08.pdf) (Chen, Esch, Wonka, Müller and Zhang, SIGGRAPH 2008): street networks steered by a tensor field
+- Galin et al., 2010 and 2011: roads as slope-costed shortest paths, and networks that reuse roads (both cited in the town plan)
 - [Dijkstra's algorithm](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) (Wikipedia): the search behind the walk map's flow fields
 - *Cities: Skylines* (Colossal Order): the painted districts that the district map follows
