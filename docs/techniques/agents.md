@@ -227,9 +227,137 @@ to its halt, a cat at its pigeon, a pigeon to its roost.
 |---|---|
 | ![Bus and its way ahead](../../site/src/world/screenshots/2026-11-18-bus-path.webp) | ![Waste tint](../../site/src/world/screenshots/2026-11-17-waste-tint.webp) |
 
+## Challenges and learnings
+
+Every number below comes from running the simulation headless or in the page for a few simulated
+minutes on seeds such as `blueprint`, `neon7` and `harbor`. The plaza roundabout and the missing
+bus routes are in [Network](network.md#7-the-plaza-as-a-roundabout).
+
+### 1. Walking by flow fields
+
+With 420 people, a path search for each person would be too slow. Instead, one search from every
+place of a kind (all benches, all vending machines, all doors, the meeting places and eight far
+stroll points) gives every column its distance, and walkers go downhill in it. Sidewalks, the plaza
+and park paths are cheap, roads cost more (crossed, not walked down), and open ground costs more
+still. The fields are worked out a slice at a time (3 ms a frame), so the page never stalls. A step
+of the whole simulation takes 1.3 to 1.8 ms headless.
+
+### 2. People drawn too big
+
+People were drawn at 1.66 m, but the streets are 3.5 m wide and the cars are 1.4 m-wide kei cars.
+Beside the vehicles the people looked too big, and from a distance they looked like sticks. They are
+now about 1.3 m tall, a little chunky with a big head, so that a head reaches a car's roof and they
+still read as people from far off. Only the drawing changed; the paths, bodies and speeds did not.
+
+### 3. One state with 13 values
+
+A person's state was a single field with 13 values (stroll, go, approach, seat, sit, rise, drink,
+chat, wait, hail, board, ride, gone). It mixed up three things: what they want, what they are doing
+and how they are moving. Being stuck or waiting at the curb were not states at all, and could only
+be found by reading the code. I split it into three layers, after the way games do it:
+
+| Layer | After | Values |
+|---|---|---|
+| **Goal**: why | Reynolds' action selection; The Sims' needs | the need (thirst, rest, social, home) |
+| **Activity**: what, the one state machine | F.E.A.R.'s "Three States and a Plan" | `walk`, `use`, `ride`, `away` |
+| **Motion**: how, reported only | Reynolds' steering | `walk`, `step`, `wait-to-cross`, `squeeze`, `wander`, `make-way`, `stand` |
+
+Every change of activity goes through one place and records why ("tired", "no bus came: walking
+home"). Over ten simulated minutes with 420 people, the new machine behaved as the old one did (on
+`blueprint`, 375 walking before and after, 9 and 8 seated, 22 and 26 boardings). The reasons then
+showed something the old states hid: of about 1,000 times that someone went to rest, only 114 found
+a free seat.
+
+### 4. Empty benches and no drinks
+
+Over 300 s on `blueprint`, 34 people sat down and none used a vending machine. There were three
+causes:
+
+- **No machines were placed.** A machine's pad was 1.2 m square, 2 columns from the path, so it
+  always reached onto the path and was never placed. It now uses the shape of a bench's niche.
+- **The break ran out on the way.** A break is 30 s, and the nearest bench is often farther than
+  that. The walk there no longer counts for its first 60 s.
+- **One full bench sent people away.** People now walk on to the nearest bench with a free seat
+  within 12 m.
+
+After the change, 74 people sat down and 92 bought a drink. On `neon7`, people giving up because
+every seat was taken fell from 71 to 29.
+
+### 5. Taxis that nobody could catch
+
+On `blueprint`, only 3 of 27 people who hailed a taxi got a ride, and empty taxis drove past them.
+Eight taxis made 3 to 5 trips a minute against about 13 hails, people gave up after 25 s even when a
+taxi was coming, a taxi only went to the fare it was sent to, and the nearest taxi was chosen in a
+straight line rather than by the road. The fixes: only take a taxi while more are free than fares
+waiting, wait up to 90 s longer for a taxi on its way, let a free taxi stop for anyone hailing on
+its lane, choose the taxi with the shortest drive, and keep taxis on the main part of the road
+graph. With 14 taxis, 18 of 23 hails got a ride. That crowded the streets, so the fleet is 10 taxis,
+with 9 rides in 300 s and 1 hail given up.
+
+### 6. Buses that nobody rode
+
+On `blueprint`, 14 people set off for a bus in 300 s and none got on: each waited 30 s and walked
+on. Buses drove past stops because they halted in a fixed order, but the way from one stop to the
+next often runs along another stop's lane. A route's lap takes about 10 minutes, so with 2 buses a
+bus came every 5 minutes. Now a bus halts at the first of its stops that it comes to, there are 4
+buses a route, and someone at a shelter keeps waiting while a bus is within about 2 minutes of
+driving. In 300 s, 58 people got on a bus on `neon7` and 20 on `blueprint`. Letting more people
+choose the bus on long trips raised that to 124 and 36.
+
+### 7. Buses stuck at busy corners
+
+A bus turning at a junction full of people could sit there for minutes, edging forward. Kept
+waiting, it crept on at walking pace, so the people at the curb stepped out in front of it, and
+every time its bumper was clear for a moment it counted as moving again, so its wait never reached
+the tow. The fixes: a waiting vehicle edges only while someone is at its bumper, people let it
+through, people in front of it step aside, and a route pays 100 m to turn round. Vehicle-seconds
+spent crawling (under 5 m in 40 s) over five minutes fell from 486 to 112 on `blueprint` and from
+1,363 to 129 on `neon7`. Over ten minutes, the route cost brought `blueprint` from 634 to 309. On
+`harbor`, whose network is three streets between the same two junctions, it got worse (1,004 to
+1,417), because without turning round every bus has to cross its one busy junction.
+
+### 8. Testing the garbage simulation by removing the trucks
+
+To check that the waste loop works, I ran `blueprint` three ways. With the trucks running for
+fifteen minutes, no bin spilled, and the trucks burned about nine bins' worth. With the trucks taken
+away, the first pile spilled after about four minutes, there were six by the end, and flocks of
+pigeons had gathered on four of them. With the trucks back, the piles were cleared in about six
+minutes. A step of the whole simulation stayed at a median of 0.8 ms (at most 1.4 ms).
+
+### 9. Showing where an agent is going
+
+Clicking an agent draws the way it means to go. The first try drew a trail of dots where the agent
+had been, 120 m long for every vehicle. The second drew dots ahead, but they slid along with the
+agent and looked like loose voxels. The version that reads best is a thin line ahead, half as long
+for a vehicle, as a flat strip a little off the ground, because a one-pixel line read too dark on the
+paving. Nothing is kept between frames; the path is worked out for the one selected agent.
+
+### 10. Too many pigeons
+
+There were 150 pigeons shared among the flocks, about 25 a flock on `blueprint`. Now there are 60,
+about 10 a flock. Over ten simulated minutes, a cat set off a pigeon's flock 238 times and people 221
+times; the cats sprinted 79 times and missed every time, as they are meant to.
+
 ## In the development log
 
 - [Inhabitants (agents, after Class 08)](../../site/src/world/README.md#2026-10-27-inhabitants-agents-after-class-08)
 - [Traffic: cars, vans, taxis and buses](../../site/src/world/README.md#2026-10-28-traffic-cars-vans-taxis-and-buses-and-how-people-live-with-them)
 - [The city as a simulation: homes, jobs and waste](../../site/src/world/README.md#2026-11-17-the-city-as-a-simulation-homes-jobs-and-waste)
 - Feedback that asked for it: [Week 6 feedback](../analysis/Week06-feedback.md), which asked to show how inhabitants and vehicles interact with the city
+
+## References
+
+**In this project**
+
+- [Distributions, paths and vector fields (class notes)](../notes/distribution-and-paths-notes.md): vector fields and particles
+- [Week 5: Scatter and paths](../../site/src/weeks/week05-scatter-paths/README.md)
+- [City simulation plan](../plans/city-simulation-plan.md)
+- [Ancient city simulation](../analysis/ancient-city-simulation-research.md): agent-based models of cities
+- [Week 6 feedback](../analysis/Week06-feedback.md)
+
+**Outside**
+
+- [Boids](https://www.red3d.com/cwr/boids/) and [Steering behaviors for autonomous characters](https://www.red3d.com/cwr/steer/gdc99/) (Craig Reynolds): the pigeons' flocking, and the steering that keeps people apart
+- [Three States and a Plan: the A.I. of F.E.A.R.](https://gdcvault.com/play/1013394/Three-States-and-a-Plan) (Jeff Orkin, GDC 2006): the small state machine of Goto, Animate and use
+- [Intelligent driver model](https://en.wikipedia.org/wiki/Intelligent_driver_model) (Wikipedia): how vehicles follow the one ahead
+- *The Sims* (Maxis): needs that choose what a person does, and smart objects that say how they are used
