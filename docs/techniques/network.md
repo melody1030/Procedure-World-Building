@@ -28,6 +28,10 @@ flowchart TB
 - **Growth:** the collapse starts at the plaza and grows outward; streets not connected to it are
   erased, so the network is always one piece.
 
+![The 12 street tiles, the 4 dead ends, and the rules: roads must meet roads across an edge, and no U-turns, 2 by 2 loops or staircases](../images/wfc-tiles.svg)
+
+*The tiles and rules of the collapse, drawn from the module definitions in `terrain/wfc.ts`. The four dead ends are allowed only where a street must start, such as the plaza.*
+
 ## Districts and lots (Cities: Skylines style)
 
 - **Districts** come from distance to the plaza, frontage, height and the river: a compact core,
