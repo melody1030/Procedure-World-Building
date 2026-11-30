@@ -1,5 +1,8 @@
+# Week 9 feedback
 
-### simulation
+[← Back to the documentation index](../README.md)
+
+## simulation
 - state machine: click on a person, a bird, or a vehicle to see its state (why it is stuck, where is it trujectery)
 - building info
 - navigation
@@ -7,7 +10,7 @@
 - move the layers as a debug view, can hover somewhere to see the details
 consider redesign the UI -> all the panel at the bottom
 procedural layer 
-### documentation
+## documentation
 - a small preview image (a banner) at the top
 - concept: From empty ground to a working city: built layer by layer, then brought to life by people and traffic.
 - an outline
@@ -23,7 +26,7 @@ procedural layer
 	- scale and layers
 - consider adding tutorial and navigation tool
 
-### Final Video
+## Final Video
 
 - 3:30 minutes video
 - play the video while we talk about the video

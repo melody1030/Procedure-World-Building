@@ -236,7 +236,7 @@ rounded the sizes to the quarter-voxel grid and made parts run into each other. 
 
 - [Building library notes](../../site/src/world/buildings/README.md)
 - [Building grammar plan](../plans/building-grammar-plan.md) · [Grammar city plan](../plans/grammar-city-plan.md) · [City morphology plan](../plans/city-morphology-plan.md)
-- [Town to City: building and terrain mechanics](<../analysis/Town to City — Building & Terrain Mechanics Breakdown.md>): building placement and footprint rules in the reference game
+- [Town to City: building and terrain mechanics](../analysis/town-to-city-mechanics.md): building placement and footprint rules in the reference game
 - [Cozy "off-grid" builders](../analysis/cozy-builders-research.md): how Townscaper builds from tiles
 
 **Outside**

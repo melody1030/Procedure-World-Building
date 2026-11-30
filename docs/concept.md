@@ -19,7 +19,7 @@ The visual starting point is *Town to City*: a cozy city builder with a voxel lo
 - **Organic streets:** streets follow the terrain, and a plaza forms where they meet.
 - **Readable voxels:** buildings are clearly made of blocks, detailed but never realistic.
 
-What I change is the **tone** and **who does the building**. In *Town to City* a player places every building in a warm, sunlit world. In Blueprint City, **rules build the city** by themselves, and the world is a dense, neon-lit future. The analysis of the game is in [Town to City: building and terrain mechanics](<analysis/Town to City — Building & Terrain Mechanics Breakdown.md>), and a comparison with Townscaper and Tiny Glade is in [Cozy "off-grid" builders](analysis/cozy-builders-research.md).
+What I change is the **tone** and **who does the building**. In *Town to City* a player places every building in a warm, sunlit world. In Blueprint City, **rules build the city** by themselves, and the world is a dense, neon-lit future. The analysis of the game is in [Town to City: building and terrain mechanics](analysis/town-to-city-mechanics.md), and a comparison with Townscaper and Tiny Glade is in [Cozy "off-grid" builders](analysis/cozy-builders-research.md).
 
 Here are some reference images:
 

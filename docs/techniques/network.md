@@ -155,7 +155,7 @@ before).
 
 - [Distributions, paths and vector fields (class notes)](../notes/distribution-and-paths-notes.md) · [Week 5: Paths](../../site/src/weeks/week05-scatter-paths/README.md)
 - [Town plan](../plans/town-plan.md)
-- [Town to City: building and terrain mechanics](<../analysis/Town to City — Building & Terrain Mechanics Breakdown.md>): the reference game's road network
+- [Town to City: building and terrain mechanics](../analysis/town-to-city-mechanics.md): the reference game's road network
 - [Cozy "off-grid" builders](../analysis/cozy-builders-research.md): how Townscaper adapts wave function collapse
 
 **Outside**

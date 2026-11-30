@@ -25,7 +25,7 @@ export const STAGES = [
 ];
 
 export const ANALYSIS = [
-  { title: "Town to City: building and terrain mechanics", text: "How the reference game handles terraforming, roads, placement and props.", href: `${REPO}docs/analysis/Town%20to%20City%20%E2%80%94%20Building%20%26%20Terrain%20Mechanics%20Breakdown.md` },
+  { title: "Town to City: building and terrain mechanics", text: "How the reference game handles terraforming, roads, placement and props.", href: `${REPO}docs/analysis/town-to-city-mechanics.md` },
   { title: "Cozy off-grid builders", text: "Townscaper, Town to City and Tiny Glade compared.", href: `${REPO}docs/analysis/cozy-builders-research.md` },
   { title: "Week 9 feedback", text: "Inspecting agents and buildings, camera presets, and how to present the work.", href: `${REPO}docs/analysis/week09-feedback.md` },
 ];

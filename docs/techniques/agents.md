@@ -343,7 +343,7 @@ times; the cats sprinted 79 times and missed every time, as they are meant to.
 - [Inhabitants (agents, after Class 08)](../../site/src/world/README.md#2026-10-27-inhabitants-agents-after-class-08)
 - [Traffic: cars, vans, taxis and buses](../../site/src/world/README.md#2026-10-28-traffic-cars-vans-taxis-and-buses-and-how-people-live-with-them)
 - [The city as a simulation: homes, jobs and waste](../../site/src/world/README.md#2026-11-17-the-city-as-a-simulation-homes-jobs-and-waste)
-- Feedback that asked for it: [Week 6 feedback](../analysis/Week06-feedback.md), which asked to show how inhabitants and vehicles interact with the city
+- Feedback that asked for it: [Week 6 feedback](../analysis/week06-feedback.md), which asked to show how inhabitants and vehicles interact with the city
 
 ## References
 
@@ -353,7 +353,7 @@ times; the cats sprinted 79 times and missed every time, as they are meant to.
 - [Week 5: Scatter and paths](../../site/src/weeks/week05-scatter-paths/README.md)
 - [City simulation plan](../plans/city-simulation-plan.md)
 - [Ancient city simulation](../analysis/ancient-city-simulation-research.md): agent-based models of cities
-- [Week 6 feedback](../analysis/Week06-feedback.md)
+- [Week 6 feedback](../analysis/week06-feedback.md)
 
 **Outside**
 

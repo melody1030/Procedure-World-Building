@@ -65,7 +65,7 @@ fill the ground, the blocks between them are smoothed, and every lot is graded f
 A street network by wave function collapse, districts and lots zoned along it, and the walking
 and lane graphs the agents move on.
 
-**[Network](docs/techniques/network.md)** · Built on: [paths notes](docs/notes/distribution-and-paths-notes.md) · [Week 5](site/src/weeks/week05-scatter-paths/README.md) · [town plan](docs/plans/town-plan.md) · [Town to City analysis](<docs/analysis/Town to City — Building & Terrain Mechanics Breakdown.md>)
+**[Network](docs/techniques/network.md)** · Built on: [paths notes](docs/notes/distribution-and-paths-notes.md) · [Week 5](site/src/weeks/week05-scatter-paths/README.md) · [town plan](docs/plans/town-plan.md) · [Town to City analysis](docs/analysis/town-to-city-mechanics.md)
 
 ### Building morphology
 
@@ -94,7 +94,7 @@ People driven by needs on flow fields, boid pigeons, cats with a cone of vision,
 yields to people, stops at shelters and picks up fares. The city also runs as a simulation, with
 homes, jobs and garbage trucks.
 
-**[Agents](docs/techniques/agents.md)** · Built on: [ancient city simulation research](docs/analysis/ancient-city-simulation-research.md) · [Week 6 feedback](docs/analysis/Week06-feedback.md) · [city simulation plan](docs/plans/city-simulation-plan.md)
+**[Agents](docs/techniques/agents.md)** · Built on: [ancient city simulation research](docs/analysis/ancient-city-simulation-research.md) · [Week 6 feedback](docs/analysis/week06-feedback.md) · [city simulation plan](docs/plans/city-simulation-plan.md)
 
 ### Data, layers and the debug view
 
@@ -109,7 +109,7 @@ in the city to turn it gray and see the data under the mouse, and why each place
 
 How other cities and games solve the same problems, and what I took from them:
 
-- [Town to City: building and terrain mechanics](<docs/analysis/Town to City — Building & Terrain Mechanics Breakdown.md>)
+- [Town to City: building and terrain mechanics](docs/analysis/town-to-city-mechanics.md)
 - [Cozy "off-grid" builders](docs/analysis/cozy-builders-research.md): Townscaper, Town to City and Tiny Glade
 - [Ancient city simulation](docs/analysis/ancient-city-simulation-research.md)
 

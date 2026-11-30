@@ -1,3 +1,7 @@
+# Week 6 feedback
+
+[← Back to the documentation index](../README.md)
+
 - Showing the procedural world itself instead of the exploring process
 	- include the technique into the project itself
 - explore the game "townscaper", knowing its algorithm, the mechanism
@@ -8,7 +12,7 @@
 - Show how the habitants, the vehicle is interact with the city
 - Record the process all the way
 
-### City
+## City
 - start with plot when building the city
 - create a node network with high field
 - create a plot like a graph on the terrain (consider zoning)

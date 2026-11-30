@@ -29,12 +29,12 @@ Everything written about Blueprint City and the course work behind it. Start wit
 
 | Page | What it covers |
 |---|---|
-| [Town to City: building and terrain mechanics](<analysis/Town to City — Building & Terrain Mechanics Breakdown.md>) | How the reference game handles terraforming, roads, placement and props |
+| [Town to City: building and terrain mechanics](analysis/town-to-city-mechanics.md) | How the reference game handles terraforming, roads, placement and props |
 | [Cozy "off-grid" builders](analysis/cozy-builders-research.md) | Townscaper, Town to City and Tiny Glade compared |
 | [Ancient city simulation](analysis/ancient-city-simulation-research.md) | Four ways to simulate an ancient city, and what it means for this project |
-| [Midterm feedback](<analysis/Feedback from the midterm.md>) | Feedback from the midterm |
+| [Midterm feedback](analysis/midterm-feedback.md) | Feedback from the midterm |
 | [Week 2 feedback](analysis/week02-noise-grid-feedback.md) | Noise grid presentation |
-| [Week 6 feedback](analysis/Week06-feedback.md) | Show how inhabitants and vehicles interact with the city |
+| [Week 6 feedback](analysis/week06-feedback.md) | Show how inhabitants and vehicles interact with the city |
 | [Week 9 feedback](analysis/week09-feedback.md) | Inspecting agents and buildings, camera presets, documentation |
 
 ## Plans

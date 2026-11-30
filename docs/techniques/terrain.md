@@ -105,7 +105,7 @@ fewer).
 - [Noise and maps (class notes)](../notes/noise-and-maps-notes.md): noise types, fractal Brownian motion, shaping
 - [Week 2: Noise grid](../../site/src/weeks/week02-noise-grid/README.md) · [Week 3: Voxels](../../site/src/weeks/week03-voxels-volumes/README.md) · [Week 5: Paths](../../site/src/weeks/week05-scatter-paths/README.md)
 - [Terrain plan](../plans/terrain-plan.md)
-- [Town to City: building and terrain mechanics](<../analysis/Town to City — Building & Terrain Mechanics Breakdown.md>): how the reference game terraforms
+- [Town to City: building and terrain mechanics](../analysis/town-to-city-mechanics.md): how the reference game terraforms
 
 **Outside**
 
