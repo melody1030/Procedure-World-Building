@@ -43,16 +43,64 @@ flowchart LR
 |---|---|
 | ![Claims](../../site/src/world/screenshots/2026-10-08-claims-map.webp) | ![Smoothed blocks](../../site/src/world/screenshots/2026-10-28-smoothed-blocks.webp) |
 
-## Why smoothing and grading
+## Challenges and learnings
 
-The terraced hill looked good on its own, but once lots were dug down to their lowest ground the
+### 1. Erosion did not survive the terraces
+
+Week 2 used hydraulic erosion, so it was the obvious tool for the city. In the plan I wrote that
+erosion barely showed after the terraces were applied, and that it was the slowest stage. I dropped
+it and carved a deliberate river valley instead, with Week 5's spline path. The valley is visible
+and tunable, and it gives the streets something to follow.
+
+*Learned:* a technique that looks good on its own can disappear once another stage changes the same
+data. Check it in the full pipeline, not only in its own studio.
+
+### 2. Smaller voxels
+
+I changed the voxel from 0.5 m to 0.25 m so that slopes read as fine voxel stairs and cliffs as
+tall stacks of small blocks. The risk was speed. A first test showed that 768 × 768 columns at
+0.25 m were fast enough with greedy meshing, so there was no need for a fallback. The island has
+since grown to 928 × 928.
+
+*Learned:* test the risky choice with one small measurement before building on it.
+
+### 3. Measure the slope before the terraces
+
+The first ground rules put dirt on slopes. About 60% of the dirt sat on terrace edges, because on a
+terraced map every step looks nearly vertical. Reading the slope from the map *before* terracing,
+across 3 m, cut this to about 25%, and the dirt now forms patches on genuinely steep hillsides.
+
+*Learned:* quantizing throws information away. Measure first, then quantize.
+
+### 4. One pour of concrete
+
+At first the ground was grass, dirt and rock, and the city stood in a meadow. A second attempt
+painted slabs, asphalt and planter strips over it, which looked like a patchwork. On 27 October I
+replaced it all with one concrete, with three rules read from the land: **grime** (stains in large
+noise patches), **ledges** (a pale coping where the ground drops) and **stairs** (concrete steps on
+steep hillsides). Every step in the ground is faced with a retaining wall, so the terraces read as
+built. On three seeds, concrete covers 62 to 74% of the island.
+
+*Learned:* one material with rules that come from the land gave a more consistent look than many
+materials, and it fits the cyberpunk tone better. See "The island as one pour of concrete" above.
+
+### 5. Blocks became pits
+
+The terraced hill looked good on its own, but once lots were dug down to their lowest ground, the
 blocks became pits ringed by tall walls. Two changes fixed it:
 
 - **Smoothing** lets the ground between streets take the smoothest shape that still meets every
-  sidewalk at its level. It is free within 20 m of paving and back to the original hill by 40 m,
-  so the wild terrain beyond the city keeps its terraces.
-- **Cut and fill** grades each lot to the median of its ground instead of its lowest point, halving
-  the walls (median cut or fill went from 2.5–3 m to 1–1.5 m).
+  sidewalk at its level (Laplace's equation, solved coarse to fine). It is free within 20 m of
+  paving and back to the original hill by 40 m, so the wild terrain beyond the city keeps its
+  terraces.
+- **Cut and fill** grades each lot to the median of its ground instead of its lowest point.
+
+Measured on three seeds, a lot's cut or fill fell from a median of 2.5 to 3 m to 1 to 1.5 m. On
+`blueprint`, steps of 2 m or more between neighboring city columns fell from 2167 to 1676 (23%
+fewer).
+
+*Learned:* a boundary condition (here, the street levels) can drive the whole surface between
+them, and a median is a better target than an extreme.
 
 ## In the development log
 
@@ -62,3 +110,19 @@ blocks became pits ringed by tall walls. Two changes fixed it:
 - [Smoother blocks, graded lots, deeper lots](../../site/src/world/README.md#2026-10-28-smoother-blocks-graded-lots-deeper-lots)
 - Plan: [terrain plan](../plans/terrain-plan.md)
 - Class work it builds on: [Week 2: Noise Grid](../../site/src/weeks/week02-noise-grid/README.md) · [Week 3: Voxels](../../site/src/weeks/week03-voxels-volumes/README.md) · [Week 5: Paths](../../site/src/weeks/week05-scatter-paths/README.md)
+
+## References
+
+**In this project**
+
+- [Noise and maps (class notes)](../notes/noise-and-maps-notes.md): noise types, fractal Brownian motion, shaping
+- [Week 2: Noise grid](../../site/src/weeks/week02-noise-grid/README.md) · [Week 3: Voxels](../../site/src/weeks/week03-voxels-volumes/README.md) · [Week 5: Paths](../../site/src/weeks/week05-scatter-paths/README.md)
+- [Terrain plan](../plans/terrain-plan.md)
+- [Town to City: building and terrain mechanics](<../analysis/Town to City — Building & Terrain Mechanics Breakdown.md>): how the reference game terraforms
+
+**Outside**
+
+- [Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) (Wikipedia): the default noise
+- [Meshing in a Minecraft game](https://0fps.net/2012/06/30/meshing-in-a-minecraft-game/) (Mikola Lysenko, 0fps): greedy meshing, used to merge equal faces
+- [Centripetal Catmull-Rom spline](https://en.wikipedia.org/wiki/Centripetal_Catmull%E2%80%93Rom_spline) (Wikipedia): the river's curve
+- [Laplace's equation](https://en.wikipedia.org/wiki/Laplace%27s_equation) and the [Gauss-Seidel method](https://en.wikipedia.org/wiki/Gauss%E2%80%93Seidel_method) (Wikipedia): the smoothing of the blocks
