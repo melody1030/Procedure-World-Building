@@ -49,6 +49,24 @@ Sources:
 
 ---
 
+## Contents
+
+- [1. The pipeline after this plan](#1-the-pipeline-after-this-plan)
+- [2. The claim map (the backbone)](#2-the-claim-map-the-backbone)
+- [3. Hubs: the megacity's skeleton](#3-hubs-the-megacitys-skeleton)
+- [4. Streets: routing (superseded by section 4R)](#4-streets-routing-superseded-by-section-4r)
+- [5. Streets: shape, plazas and carving (partly superseded by section 4R)](#5-streets-shape-plazas-and-carving-partly-superseded-by-section-4r)
+- [4R. Street network redesign: a grown network](#4r-street-network-redesign-a-grown-network)
+- [4W. Street network, third design: wave function collapse from the plaza](#4w-street-network-third-design-wave-function-collapse-from-the-plaza)
+- [6. Districts: the building map](#6-districts-the-building-map)
+- [7. Street lamps](#7-street-lamps)
+- [8. The panel](#8-the-panel)
+- [9. Build order (each step ends with something to see)](#9-build-order-each-step-ends-with-something-to-see)
+- [10. How to know it worked](#10-how-to-know-it-worked)
+- [11. Risks](#11-risks)
+
+Sections 4 and 5 were superseded by the grown network (4R) and then by wave function collapse (4W); the built result is in 4W.10 and 6.7.
+
 ## 1. The pipeline after this plan
 
 ```text

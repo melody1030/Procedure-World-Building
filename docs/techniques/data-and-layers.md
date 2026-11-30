@@ -6,6 +6,34 @@ What the city is made of, which layer reads which, and what the people and vehic
 Three pictures: the **scales** the data lives at, the **layers** each stage adds, and what the
 **agents** do and choose. Names are the code's own, so each box can be found.
 
+## How the techniques fit together
+
+In the order the city is made:
+
+```mermaid
+flowchart TB
+  subgraph Terrain
+    t1[Noise · terraces] --> t2[River]
+  end
+  subgraph Network
+    n1[Plaza] --> n2[WFC streets] --> n3[Districts · lots]
+  end
+  subgraph Morphology[Building morphology]
+    b1[Archetype by district] --> b2[Fit to the lot]
+  end
+  subgraph Agents
+    a1[People · animals] <--> a2[Traffic]
+  end
+  t2 --> n1
+  n2 -->|cut, fill, smooth| g[Graded ground]
+  n3 --> g
+  n3 --> b1
+  b2 --> a1
+  n2 --> a2
+  Shader{{Shader: voxel look and build timeline}} -.-> g
+  Shader -.-> b2
+```
+
 ## Scales
 
 Everything is measured in voxels (1 voxel = 0.25 m, [`scale.ts`](../../site/src/world/scale.ts)),
@@ -140,6 +168,99 @@ They also react to each other: a person scares a cat or a pigeon, a cat hunts a 
 waits for someone crossing, and a missed bin spills a pile that draws the pigeons. The full state
 machines are in [Agents](agents.md#state-machines).
 
+## Challenges and learnings
+
+### 1. Stages that must keep off each other's land
+
+Almost nothing in a city like this is scattered freely. Streets wind down the slopes into a plaza and
+lamps line the streets, so the order is **network first, then what stands along it**. The backbone
+is the **claim map**: one byte per column, written in pipeline order, with values `free`, `river`,
+`bank`, `road`, `verge`, `plaza`, `lot` and `park`. A stage may only use the columns that are free,
+so later stages keep off what earlier ones took. Two distance fields sit beside it (distance to the
+river and distance to the nearest road, capped at about 40 m), so a rule such as "at least 2 m from
+a road" is one lookup. The idea follows Horizon Zero Dawn's placement (density maps plus distance
+fields plus footprints), as noted in the town plan.
+
+![The claim map: river, bank, road, verge and plaza, each column owned by one stage](../../site/src/world/screenshots/2026-10-08-claims-map.webp)
+
+*The claim map (Show claims, 8 October): the river, its bank, the street, its verge and the plaza.*
+
+### 2. Decide coarse, draw fine
+
+A column is 0.25 m, which is the right size for drawing and for standing on, but far too fine for
+asking "what belongs where?". So hubs and routing work on a coarse grid of 2 m cells (116 × 116), each
+with its mean height and slope on the river-carved ground, and the districts are decided per cell.
+The result is then carved and painted onto the columns. Streets and lots stay vectors (lines and
+quads in column units), because a street is not a row of cells.
+
+### 3. Overlays that mixed into nothing
+
+The panel had grown one setting at a time. Districts, claims and suitability each tinted the ground,
+and turning on two of them mixed them into a color that meant nothing. They became one **ground
+color at a time** (a segmented control with the chosen one's legend under it), and the network, lots,
+parks, buildings and people became switches drawn on top, each with a count. The overlays are data
+textures with one texel per column, so switching one rebuilds no mesh.
+
+![The Layers tab: one ground color at a time, here Claims, with its legend and the switches for what is drawn on top](../../site/src/world/screenshots/2026-11-08-panel-layers.webp)
+
+*The Layers tab (8 November): one ground color at a time, with its legend, and switches for what is drawn on top.*
+
+### 4. The feedback asked to see the data
+
+At the Week 9 review the feedback was to put more effort into the data structure ("agents are
+graphs", scale and layers) and to turn the layers into a debug view you can hover to see details. This
+page and the debug view are the answer. Pressing **D** turns the world gray in a wave out from the
+plaza (about 0.6 s), so the only color left is the debug view's own, and swaps the left panel to the
+layers.
+
+| The city as it is | In the debug view |
+|---|---|
+| ![The city in color](../../site/src/world/screenshots/2026-11-29-debug-before.webp) | ![The same view after pressing D: the city is gray and the layers are in the left panel](../../site/src/world/screenshots/2026-11-29-debug-gray.webp) |
+
+### 5. A debug view that looked like it had closed
+
+Picking the Waste ground color took the gray away from the buildings, so it read as the debug view
+closing. Now the world stays gray and only the walls take the bin colors, because the buildings'
+Waste tint is applied after the gray. The same day I removed the Frontage ground color (the lots still
+record what they front, which the buildings use) and the None color, so the debug view opens on
+Districts.
+
+![The debug view on the Waste ground color: the world stays gray and each building is tinted from green (bin empty) to yellow and red (bin full)](../../site/src/world/screenshots/2026-11-30-debug-waste.webp)
+
+*The Waste ground color in the debug view: the world stays gray, and only the walls take the bin colors.*
+
+### 6. A card that listed data and left you to work it out
+
+The first hover card listed height, slope and owner, and left you to work out what the place was.
+Now its title is the thing itself (Lot #12, Main street, Verge, Plaza, Park, River, River bank, Open
+ground), the rows follow the kind, and every card ends with a sentence on **why** the place is as it
+is: a lot too narrow for its height limit, or open ground that is too steep or river-side to build
+on. What the card is about lights up in the city, with thin dashed yellow lines. Slope was removed
+from the card because it read 0.00 on everything graded flat.
+
+| Pointing at a building | Pointing at a lot (Districts) |
+|---|---|
+| ![A building outlined with a dashed yellow box, its card reading its district, use, storeys, height and why](../../site/src/world/screenshots/2026-11-29-debug-building-hover.webp) | ![A lot outlined, its card reading its district, area and why](../../site/src/world/screenshots/2026-11-29-debug-districts-hover.webp) |
+
+### 7. A panel that could not be clicked
+
+Once, in the browser pane, the left panel looked open but clicks fell through to the city. Its
+slide-in was left pending by the browser and never started, so hit testing still saw the panel off
+screen. I could not reproduce it on demand. The panel now finishes any slide that is still unfinished
+0.35 s after it opens or closes (the slide takes 0.3 s). I checked it by pausing the slide at its
+start: the panel was unclickable, then recovered by itself.
+
+### 8. Asking an agent what it is doing
+
+Clicking a person, pigeon, cat, vehicle or building opens a card with its state, the state machine's
+reason and for how long, and four meters for a person's needs. The **Follow** button flies the camera
+to the agent and trails it. The first try put the camera behind the Landmark, so it now keeps the
+view's direction if nothing is in the way, and otherwise takes the nearest clear side.
+
+![The inspector card for Car 4: Driving, the reason in quotes and for how long, its task and what holds it back, and a Follow button](../../site/src/world/screenshots/2026-11-30-inspector-car.webp)
+
+*The inspector (click any agent): its activity, the reason the state machine gave and for how long, its task, what holds it back, and the Follow button.*
+
 ## Where to read next
 
 - The pipeline and the scales: [Terrain](terrain.md)
@@ -147,3 +268,18 @@ machines are in [Agents](agents.md#state-machines).
 - A building from its rules: [Building morphology](building-morphology.md)
 - The state machines and the waste flow: [Agents](agents.md)
 - How the layers are drawn: [Shader](shader.md)
+
+## References
+
+**In this project**
+
+- [Week 9 feedback](../analysis/week09-feedback.md): the request for data structure and a debug view
+- [Town plan](../plans/town-plan.md): the claim map and the order of the stages
+- [City controls plan](../plans/city-controls-plan.md) · [Debug view plan](../plans/debug-view-plan.md)
+- [Distributions, paths and vector fields (class notes)](../notes/distribution-and-paths-notes.md)
+
+**Outside**
+
+- [GPU-based run-time procedural placement in Horizon Zero Dawn](https://www.guerrilla-games.com/media/News/Files/GDC2017_VanMuijden_GPUBasedProceduralPlacementInHorizonZeroDawn.pdf) (Jaap van Muijden, GDC 2017): density maps, distance fields and footprints
+- [Procedural generation of villages on arbitrary terrains](https://link.springer.com/article/10.1007%2Fs00371-012-0699-7) (Emilien, Bernhardt, Peytavie, Cani and Galin, 2012): interest maps, behind the suitability score
+- [Component Gallery](https://component.gallery/components/): the interface patterns (tabs, segmented control, badge, tooltip, toolbar) used for the controls
