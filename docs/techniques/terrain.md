@@ -50,10 +50,7 @@ flowchart LR
 Week 2 used hydraulic erosion, so it was the obvious tool for the city. In the plan I wrote that
 erosion barely showed after the terraces were applied, and that it was the slowest stage. I dropped
 it and carved a deliberate river valley instead, with Week 5's spline path. The valley is visible
-and tunable, and it gives the streets something to follow.
-
-*Learned:* a technique that looks good on its own can disappear once another stage changes the same
-data. Check it in the full pipeline, not only in its own studio.
+and tunable.
 
 ### 2. Smaller voxels
 
@@ -62,15 +59,11 @@ tall stacks of small blocks. The risk was speed. A first test showed that 768 ×
 0.25 m were fast enough with greedy meshing, so there was no need for a fallback. The island has
 since grown to 928 × 928.
 
-*Learned:* test the risky choice with one small measurement before building on it.
-
 ### 3. Measure the slope before the terraces
 
 The first ground rules put dirt on slopes. About 60% of the dirt sat on terrace edges, because on a
 terraced map every step looks nearly vertical. Reading the slope from the map *before* terracing,
 across 3 m, cut this to about 25%, and the dirt now forms patches on genuinely steep hillsides.
-
-*Learned:* quantizing throws information away. Measure first, then quantize.
 
 ### 4. One pour of concrete
 
@@ -80,9 +73,6 @@ replaced it all with one concrete, with three rules read from the land: **grime*
 noise patches), **ledges** (a pale coping where the ground drops) and **stairs** (concrete steps on
 steep hillsides). Every step in the ground is faced with a retaining wall, so the terraces read as
 built. On three seeds, concrete covers 62 to 74% of the island.
-
-*Learned:* one material with rules that come from the land gave a more consistent look than many
-materials, and it fits the cyberpunk tone better. See "The island as one pour of concrete" above.
 
 ### 5. Blocks became pits
 
@@ -98,9 +88,6 @@ blocks became pits ringed by tall walls. Two changes fixed it:
 Measured on three seeds, a lot's cut or fill fell from a median of 2.5 to 3 m to 1 to 1.5 m. On
 `blueprint`, steps of 2 m or more between neighboring city columns fell from 2167 to 1676 (23%
 fewer).
-
-*Learned:* a boundary condition (here, the street levels) can drive the whole surface between
-them, and a median is a better target than an extreme.
 
 ## In the development log
 
