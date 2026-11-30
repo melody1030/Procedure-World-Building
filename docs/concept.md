@@ -2,26 +2,24 @@
 
 [← Back to the main README](../README.md)
 
-> *Working title.*
-
-**A procedural voxel diorama where a small cliffside settlement grows into a neon cyberpunk megacity by rules, not by hand.**
+**A procedural voxel diorama where a neon cyberpunk city is made by rules, not by hand: the ground is printed, the streets are paved outward from a plaza, the buildings rise storey by storey, and then people and traffic move in.**
 
 ---
 
 ## 1. The Idea in One Paragraph
 
-Blueprint City borrows the miniature voxel-diorama style of the game *Town to City*, but turns its tone from a cozy Mediterranean village towards a cyberpunk future. The terrain is still natural: cliffs, a coastline and a river valley, shaped by noise and erosion. What grows on it is not a village but a city that keeps climbing. Rules place the first settlement on flat ground near the water, run roads along the slopes, and then, as space runs out, push the city *upward*: towers, stacked housing, bridges and elevated walkways spanning the cliffs. The result is a night-time voxel diorama lit by neon signs, glowing windows and wet reflections. Every seed grows a different megacity that still feels hand-built.
+Blueprint City borrows the miniature voxel-diorama style of the game *Town to City*, but turns its tone from a cozy Mediterranean village towards a cyberpunk future. The island is natural first: terraced ground and a river valley, shaped by noise. On it, rules lay out a plaza by the river, grow a street network from it, divide the land into districts and lots, and raise a tall, dense building on every lot. The result is a tabletop diorama of dark concrete, lit windows and neon signs. Every seed makes a different city that still feels hand-built, and a timeline replays how it was made, so the viewer can watch the rules work.
 
 ## 2. Inspiration
 
 The visual starting point is *Town to City*: a cozy city builder with a voxel look, where a small village gradually grows into a lively city. What I take from it:
 
-- **The diorama feel:** the world reads as a tabletop model, seen from above with tilt-shift framing, ending in cliff edges.
-- **Terraced cliffs above water:** settlements sit on stepped, whitewashed plateaus beside a lake or the sea.
-- **Organic growth:** streets wind with the terrain; plazas form where streets meet; the place feels like it grew rather than was planned.
+- **The diorama feel:** the world reads as a tabletop model, seen from above and ending in cliff edges.
+- **Terraced ground beside water:** the settlement sits on stepped plateaus next to a river.
+- **Organic streets:** streets follow the terrain, and a plaza forms where they meet.
 - **Readable voxels:** buildings are clearly made of blocks, detailed but never realistic.
 
-What I change is the **tone** and **who does the building**. In *Town to City* a player places every building in a warm, sunlit world. In Blueprint City, **rules grow the city** by themselves, and the world is a dark, neon-lit future.
+What I change is the **tone** and **who does the building**. In *Town to City* a player places every building in a warm, sunlit world. In Blueprint City, **rules build the city** by themselves, and the world is a dense, neon-lit future. The analysis of the game is in [Town to City: building and terrain mechanics](<analysis/Town to City — Building & Terrain Mechanics Breakdown.md>), and a comparison with Townscaper and Tiny Glade is in [Cozy "off-grid" builders](analysis/cozy-builders-research.md).
 
 Here are some reference images:
 
@@ -33,70 +31,75 @@ Here are some reference images:
 
 | *Town to City* | Blueprint City |
 |---|---|
-| Golden-hour, warm sunlight | Permanent night or dusk; the city is its own light source |
-| Terracotta roofs, pastel façades | Dark concrete, steel and glass, lit by neon signs and windows |
-| Plazas with fountains | Holographic plazas, transit hubs, glowing night markets |
-| Winding cobbled streets | Layered streets: ground level, elevated walkways, sky bridges |
-| Street lamps | Neon strips, billboards, flickering signs |
-| Calm lake | Dark, reflective water mirroring the city lights |
-| A village grows outward | The city grows **outward first, then upward** |
+| Golden-hour, warm sunlight | A cool pale sky, with the city as its own light source: lit windows, neon signs and street lamps |
+| Terracotta roofs, pastel façades | Dark concrete, steel and glass |
+| Plazas with fountains | A plaza round a Landmark tower, with shop fronts and a roundabout |
+| Winding cobbled streets | A street network grown by wave function collapse, with stepped ground and sidewalks |
+| Street lamps | Amber lamps in the homes, cyan in the core |
+| Calm lake | A river valley that runs through the island |
+| A village grows outward | The city is printed in order: ground, river, streets, buildings |
 | A player builds | Rules build |
-| Cozy | Dense and atmospheric, a little lonely, but still beautiful |
+| Cozy | Dense and tall, a little lonely, but still beautiful |
 
-## 4. How the City Grows
+## 4. How the City Is Made
 
-Growth is the heart of the project: watching one seed go from a few lights to a megacity.
+Making is the heart of the project: watching one seed go from empty ground to a lived-in city. The timeline replays the stages in the order the city is generated.
 
-1. **Outpost.** A few lit shelters appear on the flattest ground closest to the water.
-2. **District.** A road network follows the slopes. Plazas form where roads meet, and buildings line the roads.
-3. **Sprawl.** Density rises until almost every buildable voxel on the terraces is used.
-4. **Megacity.** With no flat land left, the city goes vertical: towers rise, housing stacks on housing, and bridges and walkways cross the valley to reach new ground.
-
-The key rule is **land scarcity drives vertical growth**. That single rule is what turns an ordinary town at night into a cyberpunk city, and it is simple to implement and to show.
+1. **Ground.** Noise is shaped into a height field, snapped into terraces by slope, and cut by a river.
+2. **Streets.** A plaza is placed by the river on the flattest ground. A street network grows outward from it by wave function collapse, and the ground is cut and filled to carry the streets.
+3. **Districts and lots.** The land is zoned into a core, a commercial ring, megablocks, industrial areas, wealthy high ground and parks. Lots are cut along every street.
+4. **Buildings.** Every lot grows a building: an archetype or a shape grammar, sized to the lot and weighted by its district. A Landmark tower stands at the plaza.
+5. **Life.** People, pigeons, cats and traffic move in. Everyone has a home and a job, and garbage trucks carry the city's waste away.
 
 The rules behind the stages:
 
-- **Suitability:** each voxel column gets a score from slope, distance to water, distance to roads and elevation. Buildings go where the score is highest.
-- **Roads:** paths between settlement points prefer gentle slopes, so streets follow the terrain the way they do in real hillside towns.
-- **Density and height:** as the land fills, allowed building height increases with land value (near plazas, transit and the waterfront).
-- **Bridges:** once a terrace is full, the city connects to the nearest unused terrace across the gap.
+- **Suitability:** the ground is scored by slope and distance to water, and the best place becomes the city's center.
+- **Streets:** wave function collapse picks street tiles whose edges match, starting at the plaza, so the network is always one piece.
+- **Zoning and height:** a district's height range, a density setting and a height map decide how tall each building may be. A slender rule keeps a building at most eight times its narrow side.
+- **Lots:** every lot fronts a street, so every building has a door on a street. Small lots are merged or given up.
+- **Needs:** people choose what to do by their needs, and every change of state is recorded with its reason.
 
 ## 5. Visual Language
 
-- **Palette:** a base of near-black navy and slate (the same colours as this project's website), cyan as the main neon (the site's accent colour), plus one or two secondary neons such as magenta or amber. The natural terrain stays cold and muted, so that the city is what glows.
-- **Light:** emissive windows and signs, glow and bloom, haze between the towers, rain and reflections on wet streets and water.
-- **Form:** blocks stay visible at every scale. A tower is still a stack of voxels, so the city reads as a model rather than a realistic render.
-- **Framing:** looking down at the whole city as a tabletop object, with the cliff edges as the border of the diorama.
+- **Palette:** dark concrete and slate, a pale cool sky, cyan as the main neon, and magenta and amber as the secondary lights. The ground stays plain and gray, so that the buildings and their lights are what you see.
+- **Light:** lit windows, signs and street lamps, with a soft glow (bloom) on the bright parts.
+- **Form:** blocks stay visible at every scale. The buildings, plants, people, animals and vehicles all share the ground's cube grid and its grid lines, so the city reads as a model rather than a realistic render.
+- **Framing:** looking down at the whole city as a tabletop object, with the cliff edges as the border of the diorama. A camera toolbar offers five views, from the overview to the street.
 
 ## 6. What Makes It Mine
 
-- **Blueprint → city.** Every world starts as a glowing cyan wireframe of rules, like the terrain on this site's homepage, and then "prints" block by block into concrete, glass and neon. The project's two looks, the technical blueprint and the lit city, become one idea. This is where the working title comes from.
-- **Nature versus city.** The terrain stays organic and quiet; the city grows over it in hard geometry and light. The contrast is the image.
-- **Visible rules.** An optional overlay shows the suitability score as a glowing heatmap, like a city-planning scanner, so the viewer can see *why* a building appeared where it did. It explains the growth and fits the sci-fi tone.
+- **Blueprint → city.** Every world starts as an empty plinth and is printed block by block, with a glowing front that spreads out from the plaza, into concrete, glass and neon. The project's two looks, the technical blueprint and the lit city, become one idea. This is where the working title comes from.
+- **Nature versus city.** The terrain stays organic and quiet; the city is hard geometry and light. The contrast is the image.
+- **Visible rules.** The debug view turns the city gray and shows the data under the mouse: a lot's district, area and height limit, a street's width, or what a person is doing. Every card ends with **why** the place is as it is. It explains the city and fits the technical tone.
 
 ## 7. Pillars
 
 | Pillar | What it means |
 |---|---|
-| **Natural terrain** | Cliffs, coast and valley from noise and erosion, built from voxels |
-| **Rule-driven growth** | Suitability decides *where* to build; density decides *how tall* |
-| **Vertical city** | Once flat land runs out, the city grows upward and across |
-| **Neon atmosphere** | Night lighting, emissive materials, fog and reflections on a voxel diorama |
+| **Natural ground** | Terraces and a river from noise, built from 0.25 m voxels |
+| **Rule-driven city** | Wave function collapse draws the streets, zoning sets the districts and the heights, and a grammar builds the buildings |
+| **A city that is lived in** | People with needs, animals and traffic that react to one another, and a city that runs as a simulation |
+| **Visible rules** | A build timeline and a debug view show how the city was made and why each place is as it is |
+| **Voxel and neon look** | One cube grid for everything, with lit windows, signs and lamps |
 
 ## 8. How the Course Builds Towards It
 
-Each week of the course is one layer of the final city:
+Each week of the course is one layer of the final city.
 
-| Course topic | Role in Blueprint City | Status |
-|---|---|---|
-| [Week 1: Three.js basics](../site/src/weeks/week01-threejs-basics/README.md) | Materials and lights, including emissive neon and night lighting | Done |
-| [Week 2: Noise grid and hydraulic erosion](../site/src/weeks/week02-noise-grid/README.md) | The terrain: cliffs, coast and river valley | Done |
-| [Week 3: Voxels and volumes](../site/src/weeks/week03-voxels-volumes/README.md) | The voxel world, shape combination (CSG) for buildings, and meshing for performance | Done |
-| Populations | Scattering trees, props and signs by slope and zone | Next in [`/world`](../site/src/world/README.md) ([town plan](plans/town-plan.md)) |
-| Networks | Roads, bridges and the city's growth graph | Streets, districts and lots built in [`/world`](../site/src/world/README.md); bridges next |
-| Flows | Rain, haze and moving traffic | Built in version 1 (commit `bd582ca`); not yet in the rebuild |
-| Performance | Level of detail and streaming for a city-sized voxel world | Greedy meshing and merged buffers built; level of detail not yet |
+| Course topic | Role in Blueprint City |
+|---|---|
+| [Week 1: Three.js basics](../site/src/weeks/week01-threejs-basics/README.md) | Materials and lights |
+| [Week 2: Noise grid and hydraulic erosion](../site/src/weeks/week02-noise-grid/README.md) | The noise stack and shaping curves behind the terrain |
+| [Week 3: Voxels and volumes](../site/src/weeks/week03-voxels-volumes/README.md) | The voxel world and greedy meshing |
+| [Week 4: Shader Studio](../site/src/weeks/week04-shaders/README.md) | The voxel look, overlays and the build timeline |
+| [Week 5: Scatter and paths](../site/src/weeks/week05-scatter-paths/README.md) | The river's spline path, and parks and props |
+| Networks | Streets by wave function collapse, districts and lots: [Network](techniques/network.md) |
+| Agents | People, animals, traffic and the waste simulation: [Agents](techniques/agents.md) |
+| Building morphology | The building library and the shape grammar: [Building morphology](techniques/building-morphology.md) |
+| Performance | Greedy meshing, merged buffers, Web Workers and instanced agents |
+
+Each technique has its own page, with the code and the log entries behind it: [Terrain](techniques/terrain.md) · [Network](techniques/network.md) · [Building morphology](techniques/building-morphology.md) · [Shader](techniques/shader.md) · [Agents](techniques/agents.md) · [Data and layers](techniques/data-and-layers.md).
 
 ## 9. Keywords
 
-Voxel diorama, tilt-shift miniature, neon-lit, rain-soaked, vertical megacity, stacked housing, sky bridges, elevated walkways, emissive windows, holographic signage, haze, reflective water, night skyline, procedural growth, suitability, land scarcity, density, zoning, road network.
+Voxel diorama, tabletop miniature, neon, lit windows, terraces, river valley, wave function collapse, districts, zoning, lots, shape grammar, building morphology, agents, needs, state machines, traffic, simulation, build timeline, debug view.
