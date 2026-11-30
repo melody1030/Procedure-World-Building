@@ -52,6 +52,12 @@ flowchart LR
 
 ## State machines
 
+All the machines at a glance:
+
+![Blueprint City: agent behavior and state machines. People choose by need and follow a daily cycle; pigeons, cats, cars, taxis, buses and garbage trucks each have their own machine, and they react to one another](../images/agent-behavior.svg)
+
+Then one at a time:
+
 Each agent is a **finite state machine**: a box is a state, an arrow is a transition, and its
 label is the condition that fires it. Every transition records why it fired, so clicking an agent
 shows its state and the reason it is in it.

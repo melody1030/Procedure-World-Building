@@ -6,6 +6,34 @@ What the city is made of, which layer reads which, and what the people and vehic
 Three pictures: the **scales** the data lives at, the **layers** each stage adds, and what the
 **agents** do and choose. Names are the code's own, so each box can be found.
 
+## How the techniques fit together
+
+In the order the city is made:
+
+```mermaid
+flowchart TB
+  subgraph Terrain
+    t1[Noise · terraces] --> t2[River]
+  end
+  subgraph Network
+    n1[Plaza] --> n2[WFC streets] --> n3[Districts · lots]
+  end
+  subgraph Morphology[Building morphology]
+    b1[Archetype by district] --> b2[Fit to the lot]
+  end
+  subgraph Agents
+    a1[People · animals] <--> a2[Traffic]
+  end
+  t2 --> n1
+  n2 -->|cut, fill, smooth| g[Graded ground]
+  n3 --> g
+  n3 --> b1
+  b2 --> a1
+  n2 --> a2
+  Shader{{Shader: voxel look and build timeline}} -.-> g
+  Shader -.-> b2
+```
+
 ## Scales
 
 Everything is measured in voxels (1 voxel = 0.25 m, [`scale.ts`](../../site/src/world/scale.ts)),
