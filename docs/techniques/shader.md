@@ -96,6 +96,12 @@ It costs nothing per frame, because the shader draws the cubes. Same camera, bef
 | Street, before | 16.7 ms | 308 | 4.34 M |
 | Street, after | 16.6 ms | 252 | 4.35 M |
 
+| The park view | People (Follow view) |
+|---|---|
+| ![The park view: trees, benches, fences, lamps and the fountain all show their cubes](../../site/src/world/screenshots/2026-11-30-park-voxel-look.webp) | ![People on a street drawn on fine voxels, with Person 219 ringed in cyan](../../site/src/world/screenshots/2026-11-30-follow-people.webp) |
+
+*The voxel look on everything: in the park (key 3) the trees, benches, fence, lamps and fountain have their cubes, and in the Follow view (key 6) the people are drawn on fine voxels too.*
+
 ### 4. Snapping to the grid made faces flicker
 
 Once every box was on the grid, many details landed in the plane of a wall, frame or pane drawn

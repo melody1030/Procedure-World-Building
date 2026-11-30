@@ -43,6 +43,12 @@ flowchart LR
 |---|---|
 | ![Claims](../../site/src/world/screenshots/2026-10-08-claims-map.webp) | ![Smoothed blocks](../../site/src/world/screenshots/2026-10-28-smoothed-blocks.webp) |
 
+| Terrace strength 0 | Terrace strength 1 |
+|---|---|
+| ![The neon7 island with Terrace strength 0: smooth hills](../../site/src/world/screenshots/2026-11-30-terraces-strength-0.webp) | ![The neon7 island with Terrace strength 1: flat shelves and cliffs](../../site/src/world/screenshots/2026-11-30-terraces-strength-1.webp) |
+
+*The same seed (`neon7`) with the Terrace strength slider at 0 and at 1. The ground between the streets is smoothed either way, so the difference shows on the hills beyond the city; the streets differ because the ground under them differs.*
+
 ## Challenges and learnings
 
 ### 1. Erosion did not survive the terraces

@@ -268,9 +268,9 @@ home"). Over ten simulated minutes with 420 people, the new machine behaved as t
 showed something the old states hid: of about 1,000 times that someone went to rest, only 114 found
 a free seat.
 
-![The inspector card for Car 4: Driving, the reason in quotes and for how long, its task and what holds it back, and a Follow button](../../site/src/world/screenshots/2026-11-30-inspector-car.webp)
+![The inspector card for Person 219: the activity Off to work, the motion Walking (standing), the reason in quotes and for how long, and their home and job](../../site/src/world/screenshots/2026-11-30-inspector-person.webp)
 
-*The inspector (click any agent): its activity, the reason the state machine gave and for how long, its task, what holds it back, and the Follow button.*
+*The inspector on a person: the activity (Off to work), the motion (Walking, standing), the reason from the state machine and for how long, and their home and job.*
 
 ### 4. Empty benches and no drinks
 
