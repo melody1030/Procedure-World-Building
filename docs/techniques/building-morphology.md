@@ -200,6 +200,10 @@ all 107 lots on `blueprint` build in 125 ms, where the library's `fitBuilding` t
 because it tries up to ten body sizes per lot. So no Web Workers were needed in the city (they were
 needed in the Simulation page, with more buildings).
 
+![Grammar buildings by the plaza: tall fronts with lit windows, roof gardens, and balconies only on some faces](../../site/src/world/screenshots/2026-11-16-city-grammar-close.webp)
+
+*Grammar buildings by the plaza (16 November): the faces without room have no balconies.*
+
 ### 7. Towers with slots between them
 
 Each building kept 0.5 m of its lot clear on every side, and lots kept a 1 m alley on every side too,
@@ -217,6 +221,10 @@ that every rule and part keeps its proportions. I tried scaling each size on its
 rounded the sizes to the quarter-voxel grid and made parts run into each other. A storey is now drawn
 2.25 m, about 1.75 people tall, and the same height limit holds a third more floors. `blueprint` at
 140 m went from 3.1M to 5.8M vertices.
+
+| Before (full size) | After (the people's scale) |
+|---|---|
+| ![A street with people and full-size buildings](../../site/src/world/screenshots/2026-11-16-city-scale-before-street.webp) | ![The same street with buildings at the people's scale](../../site/src/world/screenshots/2026-11-16-city-scale-after-street.webp) |
 
 ## In the development log
 

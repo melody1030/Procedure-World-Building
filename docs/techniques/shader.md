@@ -58,6 +58,10 @@ hardly showed. I removed it and built [Week 4's studio](../../site/src/weeks/wee
 instead: one calm scene, one material, and nothing on screen that is not a technique you chose.
 The city's own shaders came later, with only the voxel look and the build timeline on them.
 
+| The first version: a voxel city | The studio: one technique at a time |
+|---|---|
+| ![The earlier voxel city version of Week 4](../../site/src/weeks/week04-shaders/screenshots/截圖%202026-09-29%2022.56.25.png) | ![Shader Studio](../../site/src/weeks/week04-shaders/screenshots/截圖%202026-09-30%2008.35.24.png) |
+
 ### 2. The cubes disappear when faces are merged
 
 Greedy meshing merges equal faces into large quads, so a wall 20 m wide is one flat face with no

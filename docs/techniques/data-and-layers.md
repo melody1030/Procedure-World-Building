@@ -181,6 +181,10 @@ river and distance to the nearest road, capped at about 40 m), so a rule such as
 a road" is one lookup. The idea follows Horizon Zero Dawn's placement (density maps plus distance
 fields plus footprints), as noted in the town plan.
 
+![The claim map: river, bank, road, verge and plaza, each column owned by one stage](../../site/src/world/screenshots/2026-10-08-claims-map.webp)
+
+*The claim map (Show claims, 8 October): the river, its bank, the street, its verge and the plaza.*
+
 ### 2. Decide coarse, draw fine
 
 A column is 0.25 m, which is the right size for drawing and for standing on, but far too fine for
@@ -197,6 +201,10 @@ color at a time** (a segmented control with the chosen one's legend under it), a
 parks, buildings and people became switches drawn on top, each with a count. The overlays are data
 textures with one texel per column, so switching one rebuilds no mesh.
 
+![The Layers tab: one ground color at a time, here Claims, with its legend and the switches for what is drawn on top](../../site/src/world/screenshots/2026-11-08-panel-layers.webp)
+
+*The Layers tab (8 November): one ground color at a time, with its legend, and switches for what is drawn on top.*
+
 ### 4. The feedback asked to see the data
 
 At the Week 9 review the feedback was to put more effort into the data structure ("agents are
@@ -204,6 +212,10 @@ graphs", scale and layers) and to turn the layers into a debug view you can hove
 page and the debug view are the answer. Pressing **D** turns the world gray in a wave out from the
 plaza (about 0.6 s), so the only color left is the debug view's own, and swaps the left panel to the
 layers.
+
+| The city as it is | In the debug view |
+|---|---|
+| ![The city in color](../../site/src/world/screenshots/2026-11-29-debug-before.webp) | ![The same view after pressing D: the city is gray and the layers are in the left panel](../../site/src/world/screenshots/2026-11-29-debug-gray.webp) |
 
 ### 5. A debug view that looked like it had closed
 
@@ -221,6 +233,10 @@ ground), the rows follow the kind, and every card ends with a sentence on **why*
 is: a lot too narrow for its height limit, or open ground that is too steep or river-side to build
 on. What the card is about lights up in the city, with thin dashed yellow lines. Slope was removed
 from the card because it read 0.00 on everything graded flat.
+
+| Pointing at a building | Pointing at a lot (Districts) |
+|---|---|
+| ![A building outlined with a dashed yellow box, its card reading its district, use, storeys, height and why](../../site/src/world/screenshots/2026-11-29-debug-building-hover.webp) | ![A lot outlined, its card reading its district, area and why](../../site/src/world/screenshots/2026-11-29-debug-districts-hover.webp) |
 
 ### 7. A panel that could not be clicked
 

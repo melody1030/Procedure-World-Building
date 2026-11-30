@@ -89,6 +89,10 @@ Measured on three seeds, a lot's cut or fill fell from a median of 2.5 to 3 m to
 `blueprint`, steps of 2 m or more between neighboring city columns fell from 2167 to 1676 (23%
 fewer).
 
+![The same ground with its buildings, after smoothing and grading](../../site/src/world/screenshots/2026-10-28-city-after-grading.webp)
+
+*The same ground with its buildings (28 October).*
+
 ## In the development log
 
 - [Rebuilding the terrain](../../site/src/world/README.md#2026-10-07-rebuilding-the-terrain)

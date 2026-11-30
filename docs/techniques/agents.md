@@ -332,6 +332,10 @@ agent and looked like loose voxels. The version that reads best is a thin line a
 for a vehicle, as a flat strip a little off the ground, because a one-pixel line read too dark on the
 paving. Nothing is kept between frames; the path is worked out for the one selected agent.
 
+| A bus and the line of its way ahead | A person on the way to work |
+|---|---|
+| ![A bus turning a corner, the blue line of its way ahead](../../site/src/world/screenshots/2026-11-18-bus-path.webp) | ![A person on the way to work, the blue line of the way ahead along the sidewalk](../../site/src/world/screenshots/2026-11-18-person-path.webp) |
+
 ### 10. Too many pigeons
 
 There were 150 pigeons shared among the flocks, about 25 a flock on `blueprint`. Now there are 60,

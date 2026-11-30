@@ -10,6 +10,10 @@
 
 Blueprint City borrows the miniature voxel-diorama style of the game *Town to City*, but turns its tone from a cozy Mediterranean village towards a cyberpunk future. The island is natural first: terraced ground and a river valley, shaped by noise. On it, rules lay out a plaza by the river, grow a street network from it, divide the land into districts and lots, and raise a tall, dense building on every lot. The result is a tabletop diorama of dark concrete, lit windows and neon signs. Every seed makes a different city that still feels hand-built, and a timeline replays how it was made, so the viewer can watch the rules work.
 
+![Blueprint City: a dense grammar-built city by a river, with a Landmark tower at the plaza](../site/src/world/screenshots/2026-11-16-city-grammar-dense.webp)
+
+*Blueprint City on the `blueprint` seed, with the buildings drawn at the people's scale.*
+
 ## 2. Inspiration
 
 The visual starting point is *Town to City*: a cozy city builder with a voxel look, where a small village gradually grows into a lively city. What I take from it:
