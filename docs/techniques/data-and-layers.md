@@ -225,6 +225,10 @@ Waste tint is applied after the gray. The same day I removed the Frontage ground
 record what they front, which the buildings use) and the None color, so the debug view opens on
 Districts.
 
+![The debug view on the Waste ground color: the world stays gray and each building is tinted from green (bin empty) to yellow and red (bin full)](../../site/src/world/screenshots/2026-11-30-debug-waste.webp)
+
+*The Waste ground color in the debug view: the world stays gray, and only the walls take the bin colors.*
+
 ### 6. A card that listed data and left you to work it out
 
 The first hover card listed height, slope and owner, and left you to work out what the place was.
@@ -252,6 +256,10 @@ Clicking a person, pigeon, cat, vehicle or building opens a card with its state,
 reason and for how long, and four meters for a person's needs. The **Follow** button flies the camera
 to the agent and trails it. The first try put the camera behind the Landmark, so it now keeps the
 view's direction if nothing is in the way, and otherwise takes the nearest clear side.
+
+![The inspector card for Car 4: Driving, the reason in quotes and for how long, its task and what holds it back, and a Follow button](../../site/src/world/screenshots/2026-11-30-inspector-car.webp)
+
+*The inspector (click any agent): its activity, the reason the state machine gave and for how long, its task, what holds it back, and the Follow button.*
 
 ## Where to read next
 

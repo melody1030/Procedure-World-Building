@@ -67,6 +67,12 @@ The street network took three designs in two days:
 3. **Wave function collapse:** street tiles on a grid, solved outward from the plaza. Edges must
    match, and streets not connected to the plaza are erased, so the network is one piece.
 
+| `blueprint` | `neon7` |
+|---|---|
+| ![The street network, junctions and lots on the blueprint seed, buildings hidden](../../site/src/world/screenshots/2026-11-30-network-blueprint.webp) | ![The street network, junctions and lots on the neon7 seed, buildings hidden](../../site/src/world/screenshots/2026-11-30-network-neon7.webp) |
+
+*The third design on two seeds: the network, its junctions and the lots along it, colored by district (buildings hidden).*
+
 ### 2. The city on the narrow side of the river
 
 The river splits the land in two. At first the center went to the best spot on either side, so on

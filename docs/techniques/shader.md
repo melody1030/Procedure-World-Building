@@ -70,6 +70,10 @@ voxel and tints each one a little, per pixel, from the world position. The lines
 cube covers fewer than about 4 pixels, so the ground reads as flat color from far away and nothing
 shimmers when the camera moves.
 
+![The street view: every voxel near the camera has its line and tint, and the ground far away reads as flat color](../../site/src/world/screenshots/2026-11-30-street-voxel-look.webp)
+
+*The street view (`/world`, key 5): near the camera each voxel has its line, and farther away the lines fade out and the ground reads as flat color.*
+
 ### 3. Only the ground looked like voxels
 
 Buildings, park props, people, animals and vehicles used plain materials, and their sizes were on
@@ -131,6 +135,10 @@ The timeline's last stage first printed each building in thin 0.5 m layers under
 now reads as construction: a frame rises a storey (3 m) ahead as scaffolding, with dark netting,
 poles, braces and amber work lights, and the finished facade climbs behind it. Windows light floor
 by floor, each as soon as its storey is clad.
+
+![The Buildings stage partway: finished towers by the plaza, and scaffolding frames on the buildings still being clad](../../site/src/world/screenshots/2026-11-30-build-scaffolding.webp)
+
+*The timeline's Buildings stage at about 93%: towers by the plaza are finished, and on the right the frames with their yellow scaffolding are still climbing.*
 
 ## In the development log
 

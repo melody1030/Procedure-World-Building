@@ -181,6 +181,12 @@ both. The old pick had put the Residential Skyscraper on megablock lots zoned 31
 builds 46 m. On `blueprint`, Residential Skyscrapers went from 61 to 10 and Modular Apartment Blocks
 from 7 to 51.
 
+| 16 m | 40 m | 90 m |
+|---|---|---|
+| ![The whole building library built 16 m tall](../../site/src/world/screenshots/2026-11-30-library-16m.webp) | ![The whole building library built 40 m tall](../../site/src/world/screenshots/2026-11-30-library-40m.webp) | ![The whole building library built 90 m tall](../../site/src/world/screenshots/2026-11-30-library-90m.webp) |
+
+*The whole library at one height each (`/buildings?h=16`, `?h=40` and `?h=90`): some archetypes read well at every height, and others only at a few.*
+
 ### 5. A facade that reshuffled on every slider move
 
 In the first grammar, every lit window, shop front and awning drew from one running sequence of random

@@ -268,6 +268,10 @@ home"). Over ten simulated minutes with 420 people, the new machine behaved as t
 showed something the old states hid: of about 1,000 times that someone went to rest, only 114 found
 a free seat.
 
+![The inspector card for Car 4: Driving, the reason in quotes and for how long, its task and what holds it back, and a Follow button](../../site/src/world/screenshots/2026-11-30-inspector-car.webp)
+
+*The inspector (click any agent): its activity, the reason the state machine gave and for how long, its task, what holds it back, and the Follow button.*
+
 ### 4. Empty benches and no drinks
 
 Over 300 s on `blueprint`, 34 people sat down and none used a vending machine. There were three
