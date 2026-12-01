@@ -27,7 +27,6 @@ page, with the techniques I studied, screenshots of the result and links to the 
    - [Network](docs/techniques/network.md)
    - [Data and layers](docs/techniques/data-and-layers.md)
    - [Debug view](docs/techniques/debug-view.md)
-   - [References and analysis](#references-and-analysis)
 3. [Progress](#progress)
 4. [Foundations: studios, class notes and tutorials](#foundations-studios-class-notes-and-tutorials)
 5. [Getting started](#getting-started)
@@ -100,14 +99,6 @@ What the agents do and choose, each as a state machine:
 ![Blueprint City: agent behavior and state machines. People choose by need and follow a daily cycle; pigeons, cats, cars, taxis, buses and garbage trucks each have their own machine, and they react to one another](docs/images/agent-behavior.svg)
 
 The details are in [Agents](docs/techniques/agents.md), and [Data and layers](docs/techniques/data-and-layers.md) shows what each agent reads. The [Debug view](docs/techniques/debug-view.md) shows these layers in the city itself (key **D**).
-
-### References and analysis
-
-How other cities and games solve the same problems, and what I took from them:
-
-- [Town to City: building and terrain mechanics](docs/analysis/town-to-city-mechanics.md)
-- [Cozy "off-grid" builders](docs/analysis/cozy-builders-research.md): Townscaper, Town to City and Tiny Glade
-- [Ancient city simulation](docs/analysis/ancient-city-simulation-research.md)
 
 ---
 
