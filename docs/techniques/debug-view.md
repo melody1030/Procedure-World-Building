@@ -36,5 +36,9 @@ shows.
 |---|---|
 | ![The Districts ground color with the buildings hidden: a lot outlined, its card reading its district, area and why](../../site/src/world/screenshots/2026-11-29-debug-districts-hover.webp) | ![At the street, a blue van with a card reading Driving and why](../../site/src/world/screenshots/2026-11-29-debug-agents-hover.webp) |
 
-How it is built: [the plan](../plans/debug-view-plan.md) · [the development log](../../site/src/world/README.md#2026-11-20-hover-reading-on-the-ground-debug-view-d1) · [data and layers](data-and-layers.md)
+How it is built:
+
+- [the plan](../plans/debug-view-plan.md)
+- [the development log](../../site/src/world/README.md#2026-11-20-hover-reading-on-the-ground-debug-view-d1)
+- [data and layers](data-and-layers.md)
 

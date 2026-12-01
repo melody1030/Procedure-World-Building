@@ -11,9 +11,9 @@ three.js's standard material (`onBeforeCompile`), so lighting and shadows still 
 ```mermaid
 flowchart TB
   subgraph Ground["Ground material (render/print.ts)"]
-    look[Voxel look<br/>grid lines · per-block tint · strata on cliffs]
-    over[Overlays<br/>claims · districts · lots · parks]
-    print[Build timeline<br/>print height · paving order · build front glow]
+    look[Voxel look<br/>grid lines<br/>per-block tint<br/>strata on cliffs]
+    over[Overlays<br/>claims<br/>districts<br/>lots<br/>parks]
+    print[Build timeline<br/>print height<br/>paving order<br/>build front glow]
   end
   subgraph Buildings["Building materials (buildings/print.ts)"]
     frame[Frame top<br/>scaffolding pulled down to the deck]
@@ -34,7 +34,7 @@ flowchart TB
 | Printing the terrain | A vertex patch pulls every vertex above the print height down to it, so the unprinted part becomes a flat glowing cap; shadows use the same patch | [`render/print.ts`](../../site/src/world/render/print.ts) |
 | Paving the streets | Each column's paving order is one value in a texture; the shader compares it to the timeline, so streets spread out from the plaza with a glowing front | [`terrain/buildup.ts`](../../site/src/world/terrain/buildup.ts) |
 | Constructing buildings | Two heights per building: the frame rises a storey ahead as scaffolding, the finished facade climbs behind it and each storey's windows light up once clad | [`buildings/print.ts`](../../site/src/world/buildings/print.ts) |
-| Neon, windows and lamps | Unlit (basic) materials: a building's glowing parts are one mesh with vertex colors; vehicle lamps are instanced with per-instance colors, so brake lights flare | [`buildings/render.ts`](../../site/src/world/buildings/render.ts) · [`render/life.ts`](../../site/src/world/render/life.ts) |
+| Neon, windows and lamps | Unlit (basic) materials: a building's glowing parts are one mesh with vertex colors; vehicle lamps are instanced with per-instance colors, so brake lights flare | [`buildings/render.ts`](../../site/src/world/buildings/render.ts)<br>[`render/life.ts`](../../site/src/world/render/life.ts) |
 
 ## How it looks
 
@@ -152,7 +152,9 @@ by floor, each as soon as its storey is clad.
 - [Buildings are built, storey by storey](../../site/src/world/README.md#2026-10-26-buildings-are-built-storey-by-storey)
 - [One concrete city](../../site/src/world/README.md#2026-10-27-one-concrete-city-surfaces-rewritten-for-the-cyberpunk-island)
 - [The voxel look on everything](../../site/src/world/README.md#2026-11-18-the-voxel-look-on-everything)
-- Class work it builds on: [Week 4: Shader Studio](../../site/src/weeks/week04-shaders/README.md) · [Shaders class notes](../notes/shaders-notes.md)
+- Class work it builds on:
+  - [Week 4: Shader Studio](../../site/src/weeks/week04-shaders/README.md)
+  - [Shaders class notes](../notes/shaders-notes.md)
 
 ## References
 
@@ -160,7 +162,8 @@ by floor, each as soon as its storey is clad.
 
 - [Shaders (class notes)](../notes/shaders-notes.md): the graphics pipeline, shader languages and techniques
 - [Week 4: Shader Studio](../../site/src/weeks/week04-shaders/README.md)
-- [Shader studio plan](../plans/shader-studio-plan.md) · [Voxel look plan](../plans/voxel-look-plan.md)
+- [Shader studio plan](../plans/shader-studio-plan.md)
+- [Voxel look plan](../plans/voxel-look-plan.md)
 
 **Outside**
 

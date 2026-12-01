@@ -13,11 +13,11 @@ flowchart TB
   plaza[Center plaza<br/>on the river bank] --> wfc[Wave function collapse<br/>12 street tiles on a 20 m grid,<br/>solved outward from the plaza]
   wfc --> net[Street graph<br/>junctions + center lines]
   net --> levels[Levels<br/>junctions relaxed to the street grade]
-  levels --> carve[Carve<br/>cut · fill · sidewalks · curbs]
-  carve --> districts[Districts<br/>core · commercial · megablock ·<br/>industrial · wealthy · parks]
+  levels --> carve[Carve<br/>cut<br/>fill<br/>sidewalks<br/>curbs]
+  carve --> districts[Districts<br/>core<br/>commercial<br/>megablock<br/>industrial<br/>wealthy<br/>parks]
   districts --> lots[Lots<br/>along every street]
   carve --> lanes[Lane graph<br/>two lanes per street,<br/>links through junctions]
-  carve --> walk[Walk map<br/>sidewalks · plaza · park paths,<br/>roads crossed at a cost]
+  carve --> walk[Walk map<br/>sidewalks<br/>plaza<br/>park paths<br/>roads crossed at a cost]
 ```
 
 ## Streets by wave function collapse
@@ -149,7 +149,12 @@ before).
 
 ## Code
 
-[`terrain/streets.ts`](../../site/src/world/terrain/streets.ts) · [`terrain/wfc.ts`](../../site/src/world/terrain/wfc.ts) · [`terrain/districts.ts`](../../site/src/world/terrain/districts.ts) · [`city/placement.ts`](../../site/src/world/city/placement.ts) · [`life/walk.ts`](../../site/src/world/life/walk.ts) · [`life/traffic.ts`](../../site/src/world/life/traffic.ts)
+- [`terrain/streets.ts`](../../site/src/world/terrain/streets.ts)
+- [`terrain/wfc.ts`](../../site/src/world/terrain/wfc.ts)
+- [`terrain/districts.ts`](../../site/src/world/terrain/districts.ts)
+- [`city/placement.ts`](../../site/src/world/city/placement.ts)
+- [`life/walk.ts`](../../site/src/world/life/walk.ts)
+- [`life/traffic.ts`](../../site/src/world/life/traffic.ts)
 
 ## In the development log
 
@@ -157,13 +162,15 @@ before).
 - [The larger side of the river, and denser lots](../../site/src/world/README.md#2026-10-12-the-larger-side-of-the-river-and-denser-lots)
 - [No more small plots](../../site/src/world/README.md#2026-10-28-no-more-small-plots)
 - [Filling the gaps](../../site/src/world/README.md#2026-10-28-filling-the-gaps)
-- Plan: [town plan](../plans/town-plan.md) · Class work it builds on: [Week 5: Paths](../../site/src/weeks/week05-scatter-paths/README.md)
+- Plan: [town plan](../plans/town-plan.md)
+- Class work it builds on: [Week 5: Paths](../../site/src/weeks/week05-scatter-paths/README.md)
 
 ## References
 
 **In this project**
 
-- [Distributions, paths and vector fields (class notes)](../notes/distribution-and-paths-notes.md) · [Week 5: Paths](../../site/src/weeks/week05-scatter-paths/README.md)
+- [Distributions, paths and vector fields (class notes)](../notes/distribution-and-paths-notes.md)
+- [Week 5: Paths](../../site/src/weeks/week05-scatter-paths/README.md)
 - [Town plan](../plans/town-plan.md)
 - [Town to City: building and terrain mechanics](../analysis/town-to-city-mechanics.md): the reference game's road network
 - [Cozy "off-grid" builders](../analysis/cozy-builders-research.md): how Townscaper adapts wave function collapse

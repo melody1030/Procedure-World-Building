@@ -11,17 +11,27 @@ buildings rise storey by storey, and then people, pigeons, cats and traffic move
 This repository is also my **study notebook** for the course: each area of research has its own
 page, with the techniques I studied, screenshots of the result and links to the notes behind it.
 
-**[Live site](https://procedural-worlds-d79be.web.app/world)** (try `/world?seed=blueprint`) ·
-**[Concept](docs/concept.md)** · **[All documentation](docs/README.md)** ·
-**[Development log](site/src/world/README.md)**
+- **[Live site](https://procedural-worlds-d79be.web.app/world)** (try `/world?seed=blueprint`)
+- **[Concept](docs/concept.md)**
+- **[All documentation](docs/README.md)**
+- **[Development log](site/src/world/README.md)**
 
 ## Contents
 
 1. [Concept](#concept)
-2. [Research areas](#research-areas): [Terrain](#terrain) · [Network](#network-streets-districts-and-lots) · [Building morphology](#building-morphology) · [Shader](#shader) · [Agents and simulation](#agents-and-simulation) · [Data, layers and the debug view](#data-layers-and-the-debug-view) · [References](#references-and-analysis)
+2. [Research areas](#research-areas)
+   - [Terrain](#terrain)
+   - [Network](#network-streets-districts-and-lots)
+   - [Building morphology](#building-morphology)
+   - [Shader](#shader)
+   - [Agents and simulation](#agents-and-simulation)
+   - [Data, layers and the debug view](#data-layers-and-the-debug-view)
+   - [References](#references-and-analysis)
 3. [Progress](#progress)
 4. [Foundations: studios, class notes and tutorials](#foundations-studios-class-notes-and-tutorials)
-5. [Getting started](#getting-started) · [Repository structure](#repository-structure) · [Firebase](#firebase)
+5. [Getting started](#getting-started)
+6. [Repository structure](#repository-structure)
+7. [Firebase](#firebase)
 
 ---
 
@@ -34,10 +44,10 @@ being made, and once it is finished, it is lived in.
 
 ```mermaid
 flowchart LR
-  A([Seed]) --> B[Empty ground<br/>noise · terraces · river]
-  B --> C[Streets and lots<br/>WFC network · districts · zoning]
+  A([Seed]) --> B[Empty ground<br/>noise<br/>terraces<br/>river]
+  B --> C[Streets and lots<br/>WFC network<br/>districts<br/>zoning]
   C --> D[Buildings<br/>archetypes sized to their lots]
-  D --> E[Life<br/>people · animals · traffic]
+  D --> E[Life<br/>people<br/>animals<br/>traffic]
 ```
 
 The full concept, the references and the growth idea are in **[docs/concept.md](docs/concept.md)**.
@@ -55,16 +65,16 @@ layers and what the agents do on them, are in [Data and layers](docs/techniques/
 ```mermaid
 flowchart TB
   subgraph Terrain
-    t1[Noise · terraces] --> t2[River]
+    t1[Noise<br/>terraces] --> t2[River]
   end
   subgraph Network
-    n1[Plaza] --> n2[WFC streets] --> n3[Districts · lots]
+    n1[Plaza] --> n2[WFC streets] --> n3[Districts<br/>lots]
   end
   subgraph Morphology[Building morphology]
     b1[Archetype by district] --> b2[Fit to the lot]
   end
   subgraph Agents
-    a1[People · animals] <--> a2[Traffic]
+    a1[People<br/>animals] <--> a2[Traffic]
   end
   t2 --> n1
   n2 -->|cut, fill, smooth| g[Graded ground]
@@ -83,7 +93,14 @@ flowchart TB
 Noise, slope-scaled terraces and a river on 0.25 m voxels (928 × 928 columns). The streets cut and
 fill the ground, the blocks between them are smoothed, and every lot is graded flat.
 
-**[Terrain](docs/techniques/terrain.md)** · Built on: [noise notes](docs/notes/noise-and-maps-notes.md) · [Week 2](site/src/weeks/week02-noise-grid/README.md) · [Week 3](site/src/weeks/week03-voxels-volumes/README.md) · [terrain plan](docs/plans/terrain-plan.md)
+**Technique page:** **[Terrain](docs/techniques/terrain.md)**
+
+**Built on:**
+
+- [noise notes](docs/notes/noise-and-maps-notes.md)
+- [Week 2](site/src/weeks/week02-noise-grid/README.md)
+- [Week 3](site/src/weeks/week03-voxels-volumes/README.md)
+- [terrain plan](docs/plans/terrain-plan.md)
 
 ### Network: streets, districts and lots
 
@@ -92,7 +109,14 @@ fill the ground, the blocks between them are smoothed, and every lot is graded f
 A street network by wave function collapse, districts and lots zoned along it, and the walking
 and lane graphs the agents move on.
 
-**[Network](docs/techniques/network.md)** · Built on: [paths notes](docs/notes/distribution-and-paths-notes.md) · [Week 5](site/src/weeks/week05-scatter-paths/README.md) · [town plan](docs/plans/town-plan.md) · [Town to City analysis](docs/analysis/town-to-city-mechanics.md)
+**Technique page:** **[Network](docs/techniques/network.md)**
+
+**Built on:**
+
+- [paths notes](docs/notes/distribution-and-paths-notes.md)
+- [Week 5](site/src/weeks/week05-scatter-paths/README.md)
+- [town plan](docs/plans/town-plan.md)
+- [Town to City analysis](docs/analysis/town-to-city-mechanics.md)
 
 ### Building morphology
 
@@ -102,7 +126,13 @@ Eleven archetypes built from reusable parts and sized to their lots, and a shape
 (`/grammar`) that derives a building rule by rule. Its Simulation page grows one on every lot,
 with a map setting the height.
 
-**[Building morphology](docs/techniques/building-morphology.md)** · Built on: [building grammar plan](docs/plans/building-grammar-plan.md) · [grammar city plan](docs/plans/grammar-city-plan.md) · [building library notes](site/src/world/buildings/README.md)
+**Technique page:** **[Building morphology](docs/techniques/building-morphology.md)**
+
+**Built on:**
+
+- [building grammar plan](docs/plans/building-grammar-plan.md)
+- [grammar city plan](docs/plans/grammar-city-plan.md)
+- [building library notes](site/src/world/buildings/README.md)
 
 ### Shader
 
@@ -111,7 +141,14 @@ with a map setting the height.
 The voxel look on merged faces, data-texture overlays and the build timeline: terrain printed,
 streets paved and buildings raised storey by storey, with nothing rebuilt per frame.
 
-**[Shader](docs/techniques/shader.md)** · Built on: [shader notes](docs/notes/shaders-notes.md) · [Week 4](site/src/weeks/week04-shaders/README.md) · [shader studio plan](docs/plans/shader-studio-plan.md) · [voxel look plan](docs/plans/voxel-look-plan.md)
+**Technique page:** **[Shader](docs/techniques/shader.md)**
+
+**Built on:**
+
+- [shader notes](docs/notes/shaders-notes.md)
+- [Week 4](site/src/weeks/week04-shaders/README.md)
+- [shader studio plan](docs/plans/shader-studio-plan.md)
+- [voxel look plan](docs/plans/voxel-look-plan.md)
 
 ### Agents and simulation
 
@@ -125,7 +162,13 @@ What the agents do and choose, each as a state machine:
 
 ![Blueprint City: agent behavior and state machines. People choose by need and follow a daily cycle; pigeons, cats, cars, taxis, buses and garbage trucks each have their own machine, and they react to one another](docs/images/agent-behavior.svg)
 
-**[Agents](docs/techniques/agents.md)** · Built on: [ancient city simulation research](docs/analysis/ancient-city-simulation-research.md) · [Week 6 feedback](docs/analysis/week06-feedback.md) · [city simulation plan](docs/plans/city-simulation-plan.md)
+**Technique page:** **[Agents](docs/techniques/agents.md)**
+
+**Built on:**
+
+- [ancient city simulation research](docs/analysis/ancient-city-simulation-research.md)
+- [Week 6 feedback](docs/analysis/week06-feedback.md)
+- [city simulation plan](docs/plans/city-simulation-plan.md)
 
 ### Data, layers and the debug view
 
@@ -134,7 +177,12 @@ What the agents do and choose, each as a state machine:
 The scales the data lives at, the layer each stage adds, and what every agent reads. Press **D**
 in the city to turn it gray and see the data under the mouse, and why each place is as it is.
 
-**[Data and layers](docs/techniques/data-and-layers.md)** · **[Debug view](docs/techniques/debug-view.md)** · Built on: [debug view plan](docs/plans/debug-view-plan.md) · [Week 9 feedback](docs/analysis/week09-feedback.md)
+**Technique pages:** **[Data and layers](docs/techniques/data-and-layers.md)** and **[Debug view](docs/techniques/debug-view.md)**
+
+**Built on:**
+
+- [debug view plan](docs/plans/debug-view-plan.md)
+- [Week 9 feedback](docs/analysis/week09-feedback.md)
 
 ### References and analysis
 
@@ -179,7 +227,11 @@ notebook in its folder.
 | 4 | [Shader Studio](site/src/weeks/week04-shaders/README.md) | Shader |
 | 5 | [Scatter and Paths](site/src/weeks/week05-scatter-paths/README.md) | River and street paths |
 
-Class notes: [Noise and maps](docs/notes/noise-and-maps-notes.md) · [Shaders](docs/notes/shaders-notes.md) · [Distributions, paths and vector fields](docs/notes/distribution-and-paths-notes.md)
+Class notes:
+
+- [Noise and maps](docs/notes/noise-and-maps-notes.md)
+- [Shaders](docs/notes/shaders-notes.md)
+- [Distributions, paths and vector fields](docs/notes/distribution-and-paths-notes.md)
 
 Tutorials and the course's shared materials: [docs/course.md](docs/course.md).
 

@@ -102,7 +102,14 @@ Each week of the course is one layer of the final city.
 | Building morphology | The building library and the shape grammar: [Building morphology](techniques/building-morphology.md) |
 | Performance | Greedy meshing, merged buffers, Web Workers and instanced agents |
 
-Each technique has its own page, with the code and the log entries behind it: [Terrain](techniques/terrain.md) · [Network](techniques/network.md) · [Building morphology](techniques/building-morphology.md) · [Shader](techniques/shader.md) · [Agents](techniques/agents.md) · [Data and layers](techniques/data-and-layers.md).
+Each technique has its own page, with the code and the log entries behind it:
+
+- [Terrain](techniques/terrain.md)
+- [Network](techniques/network.md)
+- [Building morphology](techniques/building-morphology.md)
+- [Shader](techniques/shader.md)
+- [Agents](techniques/agents.md)
+- [Data and layers](techniques/data-and-layers.md)
 
 ## 9. Keywords
 

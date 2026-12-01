@@ -14,7 +14,7 @@ instanced meshes, and a step of the whole simulation takes about 2 ms.
 ```mermaid
 flowchart LR
   subgraph People["People: needs + state machine"]
-    needs[Needs grow over time<br/>thirst · rest · company · home] --> decide{Most basic need due?}
+    needs[Needs grow over time<br/>thirst<br/>rest<br/>company<br/>home] --> decide{Most basic need due?}
     decide -- thirst --> drink[Walk to a vending machine]
     decide -- rest --> bench[Walk to a bench, sit]
     decide -- company --> chat[Gather at the plaza or a fountain]
@@ -44,11 +44,11 @@ flowchart LR
 
 | Agent | Model | Code |
 |---|---|---|
-| People | Needs (Maslow order, as in *The Sims*) choosing a goal; a small state machine carrying it out; **flow fields** (one Dijkstra search per goal, shared by everyone) to walk there; separation and keep-right steering so no one walks into a wall, a prop or another person | [`life/agents.ts`](../../site/src/world/life/agents.ts) · [`life/walk.ts`](../../site/src/world/life/walk.ts) |
+| People | Needs (Maslow order, as in *The Sims*) choosing a goal; a small state machine carrying it out; **flow fields** (one Dijkstra search per goal, shared by everyone) to walk there; separation and keep-right steering so no one walks into a wall, a prop or another person | [`life/agents.ts`](../../site/src/world/life/agents.ts)<br>[`life/walk.ts`](../../site/src/world/life/walk.ts) |
 | Pigeons | Reynolds' **boids** (separation, alignment, cohesion), circling their roost and landing when it is quiet | [`life/agents.ts`](../../site/src/world/life/agents.ts) |
 | Cats | Predator with a **cone of vision** and line of sight; stalks slowly, then sprints | [`life/agents.ts`](../../site/src/world/life/agents.ts) |
 | Vehicles | **Intelligent Driver Model** for following, junction reservations for turns, shortest paths for taxis, buses and garbage trucks | [`life/traffic.ts`](../../site/src/world/life/traffic.ts) |
-| Homes, jobs, waste | Roles from the districts, door groups; bins filled by who is inside, the trucks' rounds | [`life/city.ts`](../../site/src/world/life/city.ts) · [`life/waste.ts`](../../site/src/world/life/waste.ts) |
+| Homes, jobs, waste | Roles from the districts, door groups; bins filled by who is inside, the trucks' rounds | [`life/city.ts`](../../site/src/world/life/city.ts)<br>[`life/waste.ts`](../../site/src/world/life/waste.ts) |
 
 ## State machines
 

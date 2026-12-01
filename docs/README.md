@@ -39,7 +39,18 @@ Everything written about Blueprint City and the course work behind it. Start wit
 
 ## Plans
 
-[Terrain](plans/terrain-plan.md) · [Town](plans/town-plan.md) · [Shader studio](plans/shader-studio-plan.md) · [City controls](plans/city-controls-plan.md) · [Building grammar](plans/building-grammar-plan.md) · [Grammar city](plans/grammar-city-plan.md) · [City simulation](plans/city-simulation-plan.md) · [City morphology](plans/city-morphology-plan.md) · [River site](plans/river-site-plan.md) · [Street furniture](plans/street-furniture-plan.md) · [Voxel look](plans/voxel-look-plan.md) · [Debug view](plans/debug-view-plan.md)
+- [Terrain](plans/terrain-plan.md)
+- [Town](plans/town-plan.md)
+- [Shader studio](plans/shader-studio-plan.md)
+- [City controls](plans/city-controls-plan.md)
+- [Building grammar](plans/building-grammar-plan.md)
+- [Grammar city](plans/grammar-city-plan.md)
+- [City simulation](plans/city-simulation-plan.md)
+- [City morphology](plans/city-morphology-plan.md)
+- [River site](plans/river-site-plan.md)
+- [Street furniture](plans/street-furniture-plan.md)
+- [Voxel look](plans/voxel-look-plan.md)
+- [Debug view](plans/debug-view-plan.md)
 
 ## Course work
 
@@ -52,4 +63,5 @@ Everything written about Blueprint City and the course work behind it. Start wit
 
 ## Site and tools
 
-[Firebase: accounts and saved configurations](firebase.md) · [Tutorials](course.md#tutorials)
+- [Firebase: accounts and saved configurations](firebase.md)
+- [Tutorials](course.md#tutorials)
