@@ -348,9 +348,9 @@ times; the cats sprinted 79 times and missed every time, as they are meant to.
 
 ## In the development log
 
-- [Inhabitants (agents, after Class 08)](../../site/src/world/README.md#2026-10-27-inhabitants-agents-after-class-08)
-- [Traffic: cars, vans, taxis and buses](../../site/src/world/README.md#2026-10-28-traffic-cars-vans-taxis-and-buses-and-how-people-live-with-them)
-- [The city as a simulation: homes, jobs and waste](../../site/src/world/README.md#2026-11-17-the-city-as-a-simulation-homes-jobs-and-waste)
+- [Inhabitants: people, pigeons and cats](../../site/src/world/README.md#8-inhabitants-people-pigeons-and-cats-27-october)
+- [Traffic](../../site/src/world/README.md#9-traffic-28-october)
+- [The city as a simulation](../../site/src/world/README.md#16-the-city-as-a-simulation-1718-november)
 - Feedback that asked for it: [Week 6 feedback](../analysis/week06-feedback.md), which asked to show how inhabitants and vehicles interact with the city
 
 ## References

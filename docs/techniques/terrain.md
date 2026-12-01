@@ -101,10 +101,9 @@ fewer).
 
 ## In the development log
 
-- [Rebuilding the terrain](../../site/src/world/README.md#2026-10-07-rebuilding-the-terrain)
-- [City ground](../../site/src/world/README.md#2026-10-27-city-ground)
-- [One concrete city](../../site/src/world/README.md#2026-10-27-one-concrete-city-surfaces-rewritten-for-the-cyberpunk-island)
-- [Smoother blocks, graded lots, deeper lots](../../site/src/world/README.md#2026-10-28-smoother-blocks-graded-lots-deeper-lots)
+- [Terrain on 0.25 m voxels, a river and the claim map](../../site/src/world/README.md#2-terrain-on-025-m-voxels-a-river-and-the-claim-map-78-october)
+- [One concrete city, and landscaped parks](../../site/src/world/README.md#7-one-concrete-city-and-landscaped-parks-27-october)
+- [Smoother blocks and better lots](../../site/src/world/README.md#10-smoother-blocks-and-better-lots-2728-october)
 - Plan: [terrain plan](../plans/terrain-plan.md)
 - Class work it builds on:
   - [Week 2: Noise Grid](../../site/src/weeks/week02-noise-grid/README.md)

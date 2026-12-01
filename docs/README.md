@@ -10,8 +10,7 @@ Everything written about Blueprint City and the course work behind it. Start wit
 | Page | What it covers |
 |---|---|
 | [Concept](concept.md) | The idea, the references and how the course builds towards it |
-| [Progress log](progress.md) | Milestones with screenshots |
-| [Development log](../site/src/world/README.md) | The full dated log, every decision and screenshot |
+| [Development log](../site/src/world/README.md) | The 19 milestones, with what changed, the key numbers and screenshots |
 
 ## Techniques
 
