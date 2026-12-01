@@ -158,10 +158,8 @@ before).
 
 ## In the development log
 
-- [The street network, districts and lots](../../site/src/world/README.md#2026-10-09-the-street-network-districts-and-lots)
-- [The larger side of the river, and denser lots](../../site/src/world/README.md#2026-10-12-the-larger-side-of-the-river-and-denser-lots)
-- [No more small plots](../../site/src/world/README.md#2026-10-28-no-more-small-plots)
-- [Filling the gaps](../../site/src/world/README.md#2026-10-28-filling-the-gaps)
+- [Streets by wave function collapse, districts and lots](../../site/src/world/README.md#3-streets-by-wave-function-collapse-districts-and-lots-912-october)
+- [Smoother blocks and better lots](../../site/src/world/README.md#10-smoother-blocks-and-better-lots-2728-october)
 - Plan: [town plan](../plans/town-plan.md)
 - Class work it builds on: [Week 5: Paths](../../site/src/weeks/week05-scatter-paths/README.md)
 

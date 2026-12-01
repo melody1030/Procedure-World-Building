@@ -148,10 +148,10 @@ by floor, each as soon as its storey is clad.
 
 ## In the development log
 
-- [The build timeline](../../site/src/world/README.md#2026-10-14-the-build-timeline)
-- [Buildings are built, storey by storey](../../site/src/world/README.md#2026-10-26-buildings-are-built-storey-by-storey)
-- [One concrete city](../../site/src/world/README.md#2026-10-27-one-concrete-city-surfaces-rewritten-for-the-cyberpunk-island)
-- [The voxel look on everything](../../site/src/world/README.md#2026-11-18-the-voxel-look-on-everything)
+- [The build timeline, and buildings on the lots](../../site/src/world/README.md#5-the-build-timeline-and-buildings-on-the-lots-14-october)
+- [Buildings built storey by storey](../../site/src/world/README.md#6-buildings-built-storey-by-storey-26-october)
+- [One concrete city, and landscaped parks](../../site/src/world/README.md#7-one-concrete-city-and-landscaped-parks-27-october)
+- [The voxel look on everything, and street lamps](../../site/src/world/README.md#17-the-voxel-look-on-everything-and-street-lamps-18-november)
 - Class work it builds on:
   - [Week 4: Shader Studio](../../site/src/weeks/week04-shaders/README.md)
   - [Shaders class notes](../notes/shaders-notes.md)

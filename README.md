@@ -118,16 +118,16 @@ voxels, then streets, buildings, people, traffic, a building grammar and a debug
 
 | Date | Milestone |
 |---|---|
-| 2026-10-07 | **Version 1, then a restart**, rebuilt on 0.25 m voxels |
-| 2026-10-09 | **Streets by wave function collapse**, districts and lots |
-| 2026-10-14 | **The build timeline** replays the city in the order it is made |
-| 2026-10-27/28 | **Inhabitants and traffic**: people, pigeons, cats, cars, taxis and buses |
-| 2026-11-16 | **The building grammar** on the city's lots |
-| 2026-11-17 | **The city as a simulation**: homes, jobs and garbage |
-| 2026-11-20/22 | **The debug view** (key D) |
+| 2026-10-07 | **[Version 1, then a restart](site/src/world/README.md#1-version-1-then-a-restart-7-october)**, rebuilt on 0.25 m voxels |
+| 2026-10-09 | **[Streets by wave function collapse](site/src/world/README.md#3-streets-by-wave-function-collapse-districts-and-lots-912-october)**, districts and lots |
+| 2026-10-14 | **[The build timeline](site/src/world/README.md#5-the-build-timeline-and-buildings-on-the-lots-14-october)** replays the city in the order it is made |
+| 2026-10-27/28 | **[Inhabitants and traffic](site/src/world/README.md#8-inhabitants-people-pigeons-and-cats-27-october)**: people, pigeons, cats, cars, taxis and buses |
+| 2026-11-16 | **[The building grammar](site/src/world/README.md#15-grammar-buildings-in-the-city-1617-november)** on the city's lots |
+| 2026-11-17 | **[The city as a simulation](site/src/world/README.md#16-the-city-as-a-simulation-1718-november)**: homes, jobs and garbage |
+| 2026-11-20/22 | **[The debug view](site/src/world/README.md#19-the-debug-view-2024-november)** (key D) |
 
-The full milestone table with screenshots is in **[docs/progress.md](docs/progress.md)**, and the
-dated log with every decision is in the **[development log](site/src/world/README.md)**.
+All 19 milestones, each with what changed, the key numbers and screenshots, are in the
+**[development log](site/src/world/README.md)**.
 
 ---
 
@@ -173,7 +173,6 @@ Procedure-World-Building/
 ├── docs/
 │   ├── README.md            ← index of all documentation
 │   ├── concept.md           ← the project concept
-│   ├── progress.md          ← milestones with screenshots
 │   ├── course.md            ← studios, class notes and tutorials
 │   ├── firebase.md          ← accounts and saved configurations
 │   ├── techniques/          ← one page per technique

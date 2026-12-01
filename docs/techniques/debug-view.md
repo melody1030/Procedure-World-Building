@@ -39,6 +39,6 @@ shows.
 How it is built:
 
 - [the plan](../plans/debug-view-plan.md)
-- [the development log](../../site/src/world/README.md#2026-11-20-hover-reading-on-the-ground-debug-view-d1)
+- [The debug view](../../site/src/world/README.md#19-the-debug-view-2024-november)
 - [data and layers](data-and-layers.md)
 

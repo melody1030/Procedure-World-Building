@@ -60,7 +60,7 @@ flowchart LR
   hang over the sidewalk; the body is sized so the whole building fits.
 - **Where a building goes** is decided by the lots: see
   [Network](network.md) for districts and lots, and the
-  [development log](../../site/src/world/README.md#2026-10-28-filling-the-gaps) for how small lots
+  [development log](../../site/src/world/README.md#10-smoother-blocks-and-better-lots-2728-october) for how small lots
   are merged and gaps filled.
 
 ## The building grammar
@@ -234,14 +234,10 @@ rounded the sizes to the quarter-voxel grid and made parts run into each other. 
 
 ## In the development log
 
-- [The building library](../../site/src/world/README.md#2026-10-12-the-building-library)
-- [Redesigns, entrances and shop fronts](../../site/src/world/README.md#2026-10-13-redesigns-entrances-and-shop-fronts)
-- [Buildings on the lots](../../site/src/world/README.md#2026-10-14-buildings-on-the-lots)
-- [Buildings stand back from their lot's edge](../../site/src/world/README.md#2026-10-27-buildings-stand-back-from-their-lots-edge)
-- [The building grammar, M1](../../site/src/world/README.md#2026-11-12-the-building-grammar-m1)
-- [The building grammar, M2: the facade grammar](../../site/src/world/README.md#2026-11-12-the-building-grammar-m2-the-facade-grammar)
-- [The building grammar, M3: massing](../../site/src/world/README.md#2026-11-16-the-building-grammar-m3-massing)
-- [The building grammar's Simulation](../../site/src/world/README.md#2026-11-16-the-building-grammars-simulation)
+- [The building library](../../site/src/world/README.md#4-the-building-library-1213-october)
+- [The build timeline, and buildings on the lots](../../site/src/world/README.md#5-the-build-timeline-and-buildings-on-the-lots-14-october)
+- [Smoother blocks and better lots](../../site/src/world/README.md#10-smoother-blocks-and-better-lots-2728-october)
+- [The building grammar and its Simulation page](../../site/src/world/README.md#14-the-building-grammar-and-its-simulation-page-1216-november)
 - Full library notes: [buildings/README.md](../../site/src/world/buildings/README.md)
 
 ## References
