@@ -92,5 +92,13 @@ The debug view (Nov 20 to 22) has its own page: [Technique: Debug view](techniqu
 
 ## Plans
 
-[terrain plan](plans/terrain-plan.md) · [town plan](plans/town-plan.md) · [shader studio plan](plans/shader-studio-plan.md) · [city controls plan](plans/city-controls-plan.md) · [building grammar plan](plans/building-grammar-plan.md) · [grammar city plan](plans/grammar-city-plan.md) · [city simulation plan](plans/city-simulation-plan.md) · [street furniture plan](plans/street-furniture-plan.md) · [voxel look plan](plans/voxel-look-plan.md)
+- [terrain plan](plans/terrain-plan.md)
+- [town plan](plans/town-plan.md)
+- [shader studio plan](plans/shader-studio-plan.md)
+- [city controls plan](plans/city-controls-plan.md)
+- [building grammar plan](plans/building-grammar-plan.md)
+- [grammar city plan](plans/grammar-city-plan.md)
+- [city simulation plan](plans/city-simulation-plan.md)
+- [street furniture plan](plans/street-furniture-plan.md)
+- [voxel look plan](plans/voxel-look-plan.md)
 

@@ -11,23 +11,23 @@ graded flat for its building.
 
 ```mermaid
 flowchart LR
-  seed([seed]) --> noise[Noise<br/>Perlin by default,<br/>or ridged · billow · cellular]
-  noise --> shape[Shaping<br/>power · ridges · height]
+  seed([seed]) --> noise[Noise<br/>Perlin by default,<br/>or ridged<br/>billow<br/>cellular]
+  noise --> shape[Shaping<br/>power<br/>ridges<br/>height]
   shape --> terr[Terraces<br/>snapped by slope]
   terr --> river[River<br/>spline channel, flows downhill]
-  river --> streets[Streets carve<br/>cut · fill · embankments]
+  river --> streets[Streets carve<br/>cut<br/>fill<br/>embankments]
   streets --> smooth[Block smoothing<br/>Laplace membrane]
   smooth --> vox[Voxelize<br/>whole-voxel columns]
-  vox --> surf[Surfaces<br/>concrete · ledges · stairs]
+  vox --> surf[Surfaces<br/>concrete<br/>ledges<br/>stairs]
   surf --> grade[Lot grading<br/>cut & fill to the median]
   grade --> mesh[Greedy mesh]
 ```
 
 | Stage | Technique | Code |
 |---|---|---|
-| Noise and shaping | Week 2's noise stack (one type at a time, Perlin by default; octaves, persistence, lacunarity), then a power curve, ridge folding and a height scale | [`noise.ts`](../../site/src/world/terrain/noise.ts) · [`shape.ts`](../../site/src/world/terrain/shape.ts) · [`heights.ts`](../../site/src/world/terrain/heights.ts) |
+| Noise and shaping | Week 2's noise stack (one type at a time, Perlin by default; octaves, persistence, lacunarity), then a power curve, ridge folding and a height scale | [`noise.ts`](../../site/src/world/terrain/noise.ts)<br>[`shape.ts`](../../site/src/world/terrain/shape.ts)<br>[`heights.ts`](../../site/src/world/terrain/heights.ts) |
 | Terraces | Height snapped to steps scaled by local slope: gentle ground keeps voxel stairs, steep ground becomes shelves and cliffs | [`terraces.ts`](../../site/src/world/terrain/terraces.ts) |
-| River | Week 5's spline paths: a centripetal Catmull-Rom curve whose level may only fall, carved into the ground | [`river.ts`](../../site/src/world/terrain/river.ts) · [`path.ts`](../../site/src/world/path.ts) |
+| River | Week 5's spline paths: a centripetal Catmull-Rom curve whose level may only fall, carved into the ground | [`river.ts`](../../site/src/world/terrain/river.ts)<br>[`path.ts`](../../site/src/world/path.ts) |
 | Block smoothing | The smoothest surface (Laplace's equation) held at the streets' levels, solved coarse to fine on a pyramid of grids | [`streets.ts`](../../site/src/world/terrain/streets.ts) (`smoothBlocks`) |
 | Surfaces | One pour of concrete with grime, pale ledges along drops and stairs on steep slopes | [`surfaces.ts`](../../site/src/world/terrain/surfaces.ts) |
 | Lot grading | Each lot cut and filled level to the median of its ground | [`grade.ts`](../../site/src/world/terrain/grade.ts) |
@@ -106,14 +106,19 @@ fewer).
 - [One concrete city](../../site/src/world/README.md#2026-10-27-one-concrete-city-surfaces-rewritten-for-the-cyberpunk-island)
 - [Smoother blocks, graded lots, deeper lots](../../site/src/world/README.md#2026-10-28-smoother-blocks-graded-lots-deeper-lots)
 - Plan: [terrain plan](../plans/terrain-plan.md)
-- Class work it builds on: [Week 2: Noise Grid](../../site/src/weeks/week02-noise-grid/README.md) · [Week 3: Voxels](../../site/src/weeks/week03-voxels-volumes/README.md) · [Week 5: Paths](../../site/src/weeks/week05-scatter-paths/README.md)
+- Class work it builds on:
+  - [Week 2: Noise Grid](../../site/src/weeks/week02-noise-grid/README.md)
+  - [Week 3: Voxels](../../site/src/weeks/week03-voxels-volumes/README.md)
+  - [Week 5: Paths](../../site/src/weeks/week05-scatter-paths/README.md)
 
 ## References
 
 **In this project**
 
 - [Noise and maps (class notes)](../notes/noise-and-maps-notes.md): noise types, fractal Brownian motion, shaping
-- [Week 2: Noise grid](../../site/src/weeks/week02-noise-grid/README.md) · [Week 3: Voxels](../../site/src/weeks/week03-voxels-volumes/README.md) · [Week 5: Paths](../../site/src/weeks/week05-scatter-paths/README.md)
+- [Week 2: Noise grid](../../site/src/weeks/week02-noise-grid/README.md)
+- [Week 3: Voxels](../../site/src/weeks/week03-voxels-volumes/README.md)
+- [Week 5: Paths](../../site/src/weeks/week05-scatter-paths/README.md)
 - [Terrain plan](../plans/terrain-plan.md)
 - [Town to City: building and terrain mechanics](../analysis/town-to-city-mechanics.md): how the reference game terraforms
 

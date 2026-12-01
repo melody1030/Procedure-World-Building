@@ -15,11 +15,11 @@ each grows.
 
 ```mermaid
 flowchart LR
-  lot[Lot<br/>district · size · density · facing] --> pick{Archetypes that suit<br/>the district and fit}
+  lot[Lot<br/>district<br/>size<br/>density<br/>facing] --> pick{Archetypes that suit<br/>the district and fit}
   pick --> arch[Archetype<br/>massing rules]
   lot --> size[Room<br/>lot less 0.25 m all round]
   lot --> height[Height<br/>district range × density,<br/>at most 8 × the narrow side]
-  arch --> kit[Kit and parts<br/>facades · balconies · signs ·<br/>rooftops · entrances · shops]
+  arch --> kit[Kit and parts<br/>facades<br/>balconies<br/>signs<br/>rooftops<br/>entrances<br/>shops]
   size --> kit
   height --> kit
   kit --> fit[Fit<br/>try slightly smaller bodies,<br/>keep the one with the fewest<br/>overhangs and clashes]
@@ -70,15 +70,15 @@ parameter on the left panel or a draw from the seed:
 
 ```mermaid
 flowchart TD
-  b[BUILDING] --> plan[PLAN<br/>bar · L · U · stepped]
+  b[BUILDING] --> plan[PLAN<br/>bar<br/>L<br/>U<br/>stepped]
   b --> base[BASE<br/>pier, ground pattern, pier<br/>mirrored]
   b --> shaft[SHAFT<br/>one stage, or Stepped's three]
   b --> top[TOP<br/>parapet + roof + crown]
   shaft --> floor[FLOOR × n<br/>pier, upper pattern, pier<br/>mirrored]
-  floor --> bay[Bays<br/>A window · B blank · C door ·<br/>S shop · N sign · V service]
+  floor --> bay[Bays<br/>A window<br/>B blank<br/>C door<br/>S shop<br/>N sign<br/>V service]
   bay --> a[A → window or balcony<br/>drawn window by window]
-  top --> roof[ROOF<br/>gear · garden · billboard · helipad]
-  top --> crown[CROWN<br/>none · band · cap]
+  top --> roof[ROOF<br/>gear<br/>garden<br/>billboard<br/>helipad]
+  top --> crown[CROWN<br/>none<br/>band<br/>cap]
 ```
 
 - **Bays fill the front exactly.** n = floor((frontage − pier) ÷ bay width), and the bays stretch
@@ -249,7 +249,9 @@ rounded the sizes to the quarter-voxel grid and made parts run into each other. 
 **In this project**
 
 - [Building library notes](../../site/src/world/buildings/README.md)
-- [Building grammar plan](../plans/building-grammar-plan.md) · [Grammar city plan](../plans/grammar-city-plan.md) · [City morphology plan](../plans/city-morphology-plan.md)
+- [Building grammar plan](../plans/building-grammar-plan.md)
+- [Grammar city plan](../plans/grammar-city-plan.md)
+- [City morphology plan](../plans/city-morphology-plan.md)
 - [Town to City: building and terrain mechanics](../analysis/town-to-city-mechanics.md): building placement and footprint rules in the reference game
 - [Cozy "off-grid" builders](../analysis/cozy-builders-research.md): how Townscaper builds from tiles
 

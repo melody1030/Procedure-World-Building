@@ -13,16 +13,16 @@ In the order the city is made:
 ```mermaid
 flowchart TB
   subgraph Terrain
-    t1[Noise · terraces] --> t2[River]
+    t1[Noise<br/>terraces] --> t2[River]
   end
   subgraph Network
-    n1[Plaza] --> n2[WFC streets] --> n3[Districts · lots]
+    n1[Plaza] --> n2[WFC streets] --> n3[Districts<br/>lots]
   end
   subgraph Morphology[Building morphology]
     b1[Archetype by district] --> b2[Fit to the lot]
   end
   subgraph Agents
-    a1[People · animals] <--> a2[Traffic]
+    a1[People<br/>animals] <--> a2[Traffic]
   end
   t2 --> n1
   n2 -->|cut, fill, smooth| g[Graded ground]
@@ -43,9 +43,9 @@ draw.
 ```mermaid
 flowchart LR
   subgraph Column["Per column (928 × 928, 0.25 m)"]
-    c1[heights · terraces]
+    c1[heights<br/>terraces]
     c2[claims: river, bank, road, verge, plaza, lot, park]
-    c3[surfaces · urban paint]
+    c3[surfaces<br/>urban paint]
     c4[walk map: ground, links to 8 neighbors]
   end
   subgraph Cell["Per cell (116 × 116, 2 m)"]
@@ -133,7 +133,7 @@ flowchart LR
     p0 -->|rest| p2[sit on a bench]
     p0 -->|company| p3[gather at the plaza]
     p0 -->|home| p4{how to get there?}
-    p4 --> p5[walk · bus · taxi]
+    p4 --> p5[walk<br/>bus<br/>taxi]
     p0 -->|nothing| p6[stroll]
   end
   subgraph Day["Person's day"]
@@ -275,7 +275,8 @@ view's direction if nothing is in the way, and otherwise takes the nearest clear
 
 - [Week 9 feedback](../analysis/week09-feedback.md): the request for data structure and a debug view
 - [Town plan](../plans/town-plan.md): the claim map and the order of the stages
-- [City controls plan](../plans/city-controls-plan.md) · [Debug view plan](../plans/debug-view-plan.md)
+- [City controls plan](../plans/city-controls-plan.md)
+- [Debug view plan](../plans/debug-view-plan.md)
 - [Distributions, paths and vector fields (class notes)](../notes/distribution-and-paths-notes.md)
 
 **Outside**
