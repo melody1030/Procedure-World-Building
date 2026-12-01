@@ -140,7 +140,6 @@ Procedure-World-Building/
 ├── docs/
 │   ├── README.md            ← index of all documentation
 │   ├── concept.md           ← the project concept
-│   ├── course.md            ← studios, class notes and tutorials
 │   ├── firebase.md          ← accounts and saved configurations
 │   ├── techniques/          ← one page per technique
 │   ├── analysis/            ← research and feedback
