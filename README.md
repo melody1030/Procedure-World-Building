@@ -28,10 +28,9 @@ page, with the techniques I studied, screenshots of the result and links to the 
    - [Data and layers](docs/techniques/data-and-layers.md)
    - [Debug view](docs/techniques/debug-view.md)
 3. [Progress](#progress)
-4. [Foundations: studios, class notes and tutorials](#foundations-studios-class-notes-and-tutorials)
-5. [Getting started](#getting-started)
-6. [Repository structure](#repository-structure)
-7. [Firebase](#firebase)
+4. [Getting started](#getting-started)
+5. [Repository structure](#repository-structure)
+6. [Firebase](#firebase)
 
 ---
 
@@ -119,29 +118,6 @@ voxels, then streets, buildings, people, traffic, a building grammar and a debug
 
 All 19 milestones, each with what changed, the key numbers and screenshots, are in the
 **[development log](site/src/world/README.md)**.
-
----
-
-## Foundations: studios, class notes and tutorials
-
-The city is built on the weekly studios. Each is its own tab on the site, with a README study
-notebook in its folder.
-
-| Week | Studio | Feeds into |
-|---|---|---|
-| 1 | [Three.js Basics](site/src/weeks/week01-threejs-basics/README.md) | Materials and lights |
-| 2 | [Noise Grid and Hydraulic Erosion](site/src/weeks/week02-noise-grid/README.md) | Terrain |
-| 3 | [Voxels and Volumes](site/src/weeks/week03-voxels-volumes/README.md) | The voxel world and meshing |
-| 4 | [Shader Studio](site/src/weeks/week04-shaders/README.md) | Shader |
-| 5 | [Scatter and Paths](site/src/weeks/week05-scatter-paths/README.md) | River and street paths |
-
-Class notes:
-
-- [Noise and maps](docs/notes/noise-and-maps-notes.md)
-- [Shaders](docs/notes/shaders-notes.md)
-- [Distributions, paths and vector fields](docs/notes/distribution-and-paths-notes.md)
-
-Tutorials and the course's shared materials: [docs/course.md](docs/course.md).
 
 ---
 
