@@ -19,14 +19,15 @@ page, with the techniques I studied, screenshots of the result and links to the 
 ## Contents
 
 1. [Concept](#concept)
-2. [Research areas](#research-areas)
-   - [Terrain](#terrain)
-   - [Network](#network-streets-districts-and-lots)
-   - [Building morphology](#building-morphology)
-   - [Shader](#shader)
-   - [Agents and simulation](#agents-and-simulation)
-   - [Data, layers and the debug view](#data-layers-and-the-debug-view)
-   - [References](#references-and-analysis)
+2. [Technique](#technique)
+   - [Terrain](docs/techniques/terrain.md)
+   - [Shader](docs/techniques/shader.md)
+   - [Agents](docs/techniques/agents.md)
+   - [Building morphology](docs/techniques/building-morphology.md)
+   - [Network](docs/techniques/network.md)
+   - [Data and layers](docs/techniques/data-and-layers.md)
+   - [Debug view](docs/techniques/debug-view.md)
+   - [References and analysis](#references-and-analysis)
 3. [Progress](#progress)
 4. [Foundations: studios, class notes and tutorials](#foundations-studios-class-notes-and-tutorials)
 5. [Getting started](#getting-started)
@@ -54,10 +55,18 @@ The full concept, the references and the growth idea are in **[docs/concept.md](
 
 ---
 
-## Research areas
+## Technique
 
-Each area has its own page with a diagram, screenshots, the code it lives in and the log entries
-behind it. The "Built on" line lists the class work and research that each one grew from.
+Five kinds of technique make the city. Each has its own page with a diagram, screenshots, the
+code it lives in and the log entries behind it.
+
+| | Technique | What it does |
+|---|---|---|
+| <img src="site/src/world/screenshots/2026-10-28-smoothed-blocks.webp" alt="Terrain" width="220"> | **[Terrain](docs/techniques/terrain.md)** | Noise, slope-scaled terraces and a river on 0.25 m voxels (928 × 928 columns); streets cut and fill, blocks are smoothed between them, lots are graded flat |
+| <img src="site/src/world/screenshots/2026-10-27-concrete-build.webp" alt="Shader" width="220"> | **[Shader](docs/techniques/shader.md)** | The voxel look on merged faces, data-texture overlays, and the build timeline: terrain printed, streets paved, buildings raised storey by storey, with nothing rebuilt per frame |
+| <img src="site/src/world/screenshots/2026-10-27-inhabitants.webp" alt="Agents" width="220"> | **[Agents](docs/techniques/agents.md)** | People driven by needs on flow fields, boid pigeons, cats with a cone of vision, and traffic that yields to people, stops at bus shelters and picks up fares |
+| <img src="site/src/world/screenshots/2026-10-13-building-library.webp" alt="Building library" width="220"> | **[Building morphology](docs/techniques/building-morphology.md)** | Eleven cyberpunk archetypes built from reusable parts, picked by district and sized to their lots; and a shape grammar (`/grammar`) that derives a building rule by rule, with a Simulation page that grows one on every lot of a street grid, its height set by a map |
+| <img src="site/src/world/screenshots/2026-10-09-wfc-streets-districts.webp" alt="Street network" width="220"> | **[Network](docs/techniques/network.md)** | A street network by wave function collapse, districts and lots zoned along it, and the walking and lane graphs the agents move on |
 
 How they fit together, in the order the city is made (the data behind each box, its scales, its
 layers and what the agents do on them, are in [Data and layers](docs/techniques/data-and-layers.md)):
@@ -86,103 +95,11 @@ flowchart TB
   Shader -.-> b2
 ```
 
-### Terrain
-
-<img src="site/src/world/screenshots/2026-10-28-smoothed-blocks.webp" alt="Terrain: blocks smoothed between the streets, lots graded flat" width="420">
-
-Noise, slope-scaled terraces and a river on 0.25 m voxels (928 × 928 columns). The streets cut and
-fill the ground, the blocks between them are smoothed, and every lot is graded flat.
-
-**Technique page:** **[Terrain](docs/techniques/terrain.md)**
-
-**Built on:**
-
-- [noise notes](docs/notes/noise-and-maps-notes.md)
-- [Week 2](site/src/weeks/week02-noise-grid/README.md)
-- [Week 3](site/src/weeks/week03-voxels-volumes/README.md)
-- [terrain plan](docs/plans/terrain-plan.md)
-
-### Network: streets, districts and lots
-
-<img src="site/src/world/screenshots/2026-10-09-wfc-streets-districts.webp" alt="Streets by wave function collapse, with districts" width="420">
-
-A street network by wave function collapse, districts and lots zoned along it, and the walking
-and lane graphs the agents move on.
-
-**Technique page:** **[Network](docs/techniques/network.md)**
-
-**Built on:**
-
-- [paths notes](docs/notes/distribution-and-paths-notes.md)
-- [Week 5](site/src/weeks/week05-scatter-paths/README.md)
-- [town plan](docs/plans/town-plan.md)
-- [Town to City analysis](docs/analysis/town-to-city-mechanics.md)
-
-### Building morphology
-
-<img src="site/src/world/screenshots/2026-10-13-building-library.webp" alt="The building library: eleven cyberpunk archetypes" width="420">
-
-Eleven archetypes built from reusable parts and sized to their lots, and a shape grammar
-(`/grammar`) that derives a building rule by rule. Its Simulation page grows one on every lot,
-with a map setting the height.
-
-**Technique page:** **[Building morphology](docs/techniques/building-morphology.md)**
-
-**Built on:**
-
-- [building grammar plan](docs/plans/building-grammar-plan.md)
-- [grammar city plan](docs/plans/grammar-city-plan.md)
-- [building library notes](site/src/world/buildings/README.md)
-
-### Shader
-
-<img src="site/src/world/screenshots/2026-10-27-concrete-build.webp" alt="The terrain printed as concrete by the build timeline" width="420">
-
-The voxel look on merged faces, data-texture overlays and the build timeline: terrain printed,
-streets paved and buildings raised storey by storey, with nothing rebuilt per frame.
-
-**Technique page:** **[Shader](docs/techniques/shader.md)**
-
-**Built on:**
-
-- [shader notes](docs/notes/shaders-notes.md)
-- [Week 4](site/src/weeks/week04-shaders/README.md)
-- [shader studio plan](docs/plans/shader-studio-plan.md)
-- [voxel look plan](docs/plans/voxel-look-plan.md)
-
-### Agents and simulation
-
-<img src="site/src/world/screenshots/2026-10-27-inhabitants.webp" alt="People in a park, pigeons taking off" width="420">
-
-People driven by needs on flow fields, boid pigeons, cats with a cone of vision, and traffic that
-yields to people, stops at shelters and picks up fares. The city also runs as a simulation, with
-homes, jobs and garbage trucks.
-
 What the agents do and choose, each as a state machine:
 
 ![Blueprint City: agent behavior and state machines. People choose by need and follow a daily cycle; pigeons, cats, cars, taxis, buses and garbage trucks each have their own machine, and they react to one another](docs/images/agent-behavior.svg)
 
-**Technique page:** **[Agents](docs/techniques/agents.md)**
-
-**Built on:**
-
-- [ancient city simulation research](docs/analysis/ancient-city-simulation-research.md)
-- [Week 6 feedback](docs/analysis/week06-feedback.md)
-- [city simulation plan](docs/plans/city-simulation-plan.md)
-
-### Data, layers and the debug view
-
-<img src="site/src/world/screenshots/2026-11-29-debug-gray.webp" alt="The debug view: the city turns gray and the layers are in the left panel" width="420">
-
-The scales the data lives at, the layer each stage adds, and what every agent reads. Press **D**
-in the city to turn it gray and see the data under the mouse, and why each place is as it is.
-
-**Technique pages:** **[Data and layers](docs/techniques/data-and-layers.md)** and **[Debug view](docs/techniques/debug-view.md)**
-
-**Built on:**
-
-- [debug view plan](docs/plans/debug-view-plan.md)
-- [Week 9 feedback](docs/analysis/week09-feedback.md)
+The details are in [Agents](docs/techniques/agents.md), and [Data and layers](docs/techniques/data-and-layers.md) shows what each agent reads. The [Debug view](docs/techniques/debug-view.md) shows these layers in the city itself (key **D**).
 
 ### References and analysis
 
