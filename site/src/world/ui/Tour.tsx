@@ -3,33 +3,14 @@ import { sameSelection, type Selection } from "../render/select";
 import { GLASS } from "./kit";
 
 /**
- * The first-visit tour (§4.8 of docs/plans/city-controls-plan.md): four small cards in turn, each
+ * The tour (§4.8 of docs/plans/city-controls-plan.md): small cards in turn, each
  * pointing at its control. The rest of the page dims a little, leaving the control in a rounded
  * window of light (a spotlight, not an outline). Each card shows its place in the tour, with Back,
  * Next and Skip. The
  * last asks for a click on anyone in the city, and ends when the inspector opens. It starts on its
- * own once the first build has finished, and only once per browser (localStorage); the shortcuts
- * sheet can start it again. Escape skips it.
+ * own every time the city opens, once the first build has finished; the shortcuts sheet can start
+ * it again. Escape skips it.
  */
-
-const SEEN_KEY = "world.tourSeen";
-
-export function tourSeen(): boolean {
-  try {
-    return localStorage.getItem(SEEN_KEY) === "1";
-  } catch {
-    // Without storage the tour would come back on every visit; showing it never is kinder.
-    return true;
-  }
-}
-
-function markSeen() {
-  try {
-    localStorage.setItem(SEEN_KEY, "1");
-  } catch {
-    // Not remembered; nothing else to do.
-  }
-}
 
 interface Step {
   /** The control the card points at, or null for one about the city itself. */
@@ -105,7 +86,6 @@ export function Tour({
   const last = step === STEPS.length - 1;
 
   const finish = () => {
-    markSeen();
     onClose();
   };
 
