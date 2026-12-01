@@ -16,7 +16,7 @@ import { TerrainPanel } from "./ui/TerrainPanel";
 import { Inspector } from "./ui/Inspector";
 import { DebugMarks, HoverCard } from "./ui/Lens";
 import { HelpDialog } from "./ui/Help";
-import { Tour, tourSeen } from "./ui/Tour";
+import { Tour } from "./ui/Tour";
 import type { Selection } from "./render/select";
 
 /**
@@ -186,7 +186,7 @@ export default function WorldPage() {
     [terrain.streets, terrain.parks, river],
   );
 
-  // The shortcuts sheet, and the tour: on a first visit it starts a moment after the city is built.
+  // The shortcuts sheet, and the tour: every time the city opens, it starts a moment after the city is built.
   const [helpOpen, setHelpOpen] = useState(false);
   const openHelp = useCallback(() => setHelpOpen(true), []);
   const [touring, setTouring] = useState(false);
@@ -194,7 +194,6 @@ export default function WorldPage() {
   useEffect(() => {
     if (!built || busy || tourOffered.current) return;
     tourOffered.current = true;
-    if (tourSeen()) return;
     const timer = setTimeout(() => setTouring(true), 900);
     return () => clearTimeout(timer);
   }, [built, busy]);

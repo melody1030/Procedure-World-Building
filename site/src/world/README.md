@@ -245,7 +245,7 @@ The panel had grown one setting at a time. Following the patterns on
   River, Street).
 - **The inspector:** click any person, animal, vehicle or building to see what it is doing and
   why, and **Follow** it with the camera.
-- **A shortcuts sheet** (`?`), **Space** for the timeline, and a short **tour** on a first visit.
+- **A shortcuts sheet** (`?`), **Space** for the timeline, and a short **tour** each time the city opens.
 
 | The Build tab | The Park view |
 |---|---|
