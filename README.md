@@ -49,6 +49,33 @@ The full concept, the references and the growth idea are in **[docs/concept.md](
 Each area has its own page with a diagram, screenshots, the code it lives in and the log entries
 behind it. The "Built on" line lists the class work and research that each one grew from.
 
+How they fit together, in the order the city is made (the data behind each box, its scales, its
+layers and what the agents do on them, are in [Data and layers](docs/techniques/data-and-layers.md)):
+
+```mermaid
+flowchart TB
+  subgraph Terrain
+    t1[Noise · terraces] --> t2[River]
+  end
+  subgraph Network
+    n1[Plaza] --> n2[WFC streets] --> n3[Districts · lots]
+  end
+  subgraph Morphology[Building morphology]
+    b1[Archetype by district] --> b2[Fit to the lot]
+  end
+  subgraph Agents
+    a1[People · animals] <--> a2[Traffic]
+  end
+  t2 --> n1
+  n2 -->|cut, fill, smooth| g[Graded ground]
+  n3 --> g
+  n3 --> b1
+  b2 --> a1
+  n2 --> a2
+  Shader{{Shader: voxel look and build timeline}} -.-> g
+  Shader -.-> b2
+```
+
 ### Terrain
 
 <img src="site/src/world/screenshots/2026-10-28-smoothed-blocks.webp" alt="Terrain: blocks smoothed between the streets, lots graded flat" width="420">
@@ -93,6 +120,10 @@ streets paved and buildings raised storey by storey, with nothing rebuilt per fr
 People driven by needs on flow fields, boid pigeons, cats with a cone of vision, and traffic that
 yields to people, stops at shelters and picks up fares. The city also runs as a simulation, with
 homes, jobs and garbage trucks.
+
+What the agents do and choose, each as a state machine:
+
+![Blueprint City: agent behavior and state machines. People choose by need and follow a daily cycle; pigeons, cats, cars, taxis, buses and garbage trucks each have their own machine, and they react to one another](docs/images/agent-behavior.svg)
 
 **[Agents](docs/techniques/agents.md)** · Built on: [ancient city simulation research](docs/analysis/ancient-city-simulation-research.md) · [Week 6 feedback](docs/analysis/week06-feedback.md) · [city simulation plan](docs/plans/city-simulation-plan.md)
 
