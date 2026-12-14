@@ -12,7 +12,7 @@ This repository is also my **study notebook** for the course: each area of resea
 page, with the techniques I studied, screenshots of the result and links to the notes behind it.
 
 - **[Live site](https://procedural-worlds-d79be.web.app/world)** (try `/world?seed=blueprint`)
-- **[Final video](https://drive.google.com/file/d/1UPXTz4E2CSZ5KEFPRhtqSTM3EV9j_N7O/view)** (3:30)
+- **[Final video](https://drive.google.com/file/d/1rUAK4CGbwuiF_Gdw87gQXSuUltdy7_se/view)** (3:30)
 - **[Concept](docs/concept.md)**
 - **[All documentation](docs/README.md)**
 - **[Development log](site/src/world/README.md)**
