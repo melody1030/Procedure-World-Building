@@ -117,7 +117,7 @@ voxels, then streets, buildings, people, traffic, a building grammar and a debug
 | 2026-11-17 | **[The city as a simulation](site/src/world/README.md#16-the-city-as-a-simulation-1718-november)**: homes, jobs and garbage |
 | 2026-11-20/22 | **[The debug view](site/src/world/README.md#19-the-debug-view-2024-november)** (key D) |
 
-All 19 milestones, each with what changed, the key numbers and screenshots, are in the
+All 20 milestones, each with what changed, the key numbers and screenshots, are in the
 **[development log](site/src/world/README.md)**.
 
 ---

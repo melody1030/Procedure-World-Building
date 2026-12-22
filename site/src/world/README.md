@@ -38,6 +38,7 @@ the problems and measurements behind each technique are on the
 17. [The voxel look on everything, and street lamps](#17-the-voxel-look-on-everything-and-street-lamps-18-november)
 18. [The plaza roundabout, and the buses run again](#18-the-plaza-roundabout-and-the-buses-run-again-1822-november)
 19. [The debug view](#19-the-debug-view-2024-november)
+20. [No more weak seeds](#20-no-more-weak-seeds-22-december)
 
 ## Where it stands (29 November)
 
@@ -389,3 +390,23 @@ More on the [Debug view](../../../docs/techniques/debug-view.md) page.
 | The city as it is | In the debug view |
 |---|---|
 | ![The city in color](screenshots/2026-11-29-debug-before.webp) | ![The same view after pressing D: the city is gray and the layers are in the left panel](screenshots/2026-11-29-debug-gray.webp) |
+
+### 20. No more weak seeds (22 December)
+
+Some seeds grew hardly any city: `harbor` had 23 buildings against 111 on `blueprint`. The ground
+was not the cause. The streets could reach 67 tiles there, but the collapse closed the plaza's
+roads off after 16, and everything not connected to the plaza is erased.
+
+- **Coverage:** if the streets fill less than 70% of the tiles they could reach, the collapse is
+  run again with another seed, at most 40 times, and the fullest network is kept. Seeds that were
+  already full, such as `blueprint`, keep their streets.
+- **Parks by a street:** every park now comes within 8 m of a street. Some stood up to 37 m away.
+
+| 24 seeds | Before | After |
+|---|---|---|
+| Shortest street network | 0.35 km | 0.77 km |
+| Fewest buildings | 23 | 50 |
+| `harbor` | 0.35 km, 23 buildings | 1.06 km, 72 buildings |
+
+On 24 more seeds, not used while making the change, no network got shorter and the shortest is
+0.84 km. The streets stage takes no noticeably longer.

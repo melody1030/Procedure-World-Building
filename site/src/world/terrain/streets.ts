@@ -25,6 +25,8 @@ import { MODULES, solve, type EdgeKind } from "./wfc";
  *    - The rules: matching edges; no U-turns and no 2 × 2 loops (Rule 1); no staircases (Rule 2);
  *      the collapse starts at the plaza and grows outward, and roads not connected to it are
  *      erased (Rule 3).
+ *    - Coverage: if what is left fills less than COVERAGE of the cells the streets could reach, the
+ *      collapse is run again with another seed, and the fullest network is kept.
  *    The road cells become polylines through cell centers and edge midpoints, joined in a planar
  *    street graph (exits run on to the diorama's edge).
  * 3. Levels: every junction starts at the smoothed ground (the plaza's are fixed) and is relaxed
@@ -50,6 +52,10 @@ const MIN_MAIN = 3;
 const MAX_MAIN = 5;
 /** Side of a street tile, in meters: streets run through tile centers, so blocks are at least 2 × 3 tiles. */
 const TILE = 20;
+/** The share of the tiles the streets could reach from the plaza that they should fill, and how many
+ * networks are tried to get there. */
+const COVERAGE = 0.7;
+const NETWORK_TRIES = 40;
 /** Cut or fill an arm may need beyond its grade, in meters (the carve makes it); more where it
  * meets the plaza, so streets can climb out of a plaza on a valley floor. */
 const ARM_CUT = 1.5;
@@ -364,32 +370,66 @@ export function buildStreets(seed: number, map: { n: number; h: Float32Array }, 
     for (let d = 0; d < 4; d++) if ((m >> d) & 1) w *= 1 - 0.6 * Math.min(1, armGrade[c * 4 + d] / STREET_GRADE);
     return w;
   };
-  const solved = solve({ size, exists, edges, allowed, weight, start }, seed ^ 0x51ed270b);
-  const arms = solved.arms;
+  // How many cells the streets could reach from the plaza, by any road.
+  const reachable = new Uint8Array(cellCount);
+  const spread = [start];
+  reachable[start] = 1;
+  let potential = 1;
+  while (spread.length) {
+    const c = spread.pop()!;
+    for (let d = 0; d < 4; d++) {
+      const nb = neighborCell(c, d);
+      if (nb < 0 || reachable[nb] || !sharable(c, d)) continue;
+      reachable[nb] = 1;
+      potential++;
+      spread.push(nb);
+    }
+  }
 
   // Rule 3: only roads connected to the plaza stay. Arms that lead nowhere (left by a failed
-  // collapse) are dropped too.
-  for (let c = 0; c < cellCount; c++) {
-    for (let d = 0; d < 4; d++) {
-      if (!((arms[c] >> d) & 1) || edges[c * 4 + d] !== "shared") continue;
-      const nb = neighborCell(c, d);
-      if (nb < 0 || !((arms[nb] >> ((d + 2) & 3)) & 1)) arms[c] &= ~(1 << d);
+  // collapse) are dropped too. Returns how many cells keep a road.
+  const keepConnected = (arms: Uint8Array): number => {
+    for (let c = 0; c < cellCount; c++) {
+      for (let d = 0; d < 4; d++) {
+        if (!((arms[c] >> d) & 1) || edges[c * 4 + d] !== "shared") continue;
+        const nb = neighborCell(c, d);
+        if (nb < 0 || !((arms[nb] >> ((d + 2) & 3)) & 1)) arms[c] &= ~(1 << d);
+      }
+    }
+    const reached = new Uint8Array(cellCount);
+    const stack = [start];
+    reached[start] = 1;
+    while (stack.length) {
+      const c = stack.pop()!;
+      for (let d = 0; d < 4; d++) {
+        if (!((arms[c] >> d) & 1)) continue;
+        const nb = neighborCell(c, d);
+        if (nb < 0 || reached[nb] || edges[c * 4 + d] !== "shared") continue;
+        reached[nb] = 1;
+        stack.push(nb);
+      }
+    }
+    let used = 0;
+    for (let c = 0; c < cellCount; c++) {
+      if (!reached[c]) arms[c] = 0;
+      if (arms[c]) used++;
+    }
+    return used;
+  };
+
+  // The collapse can close the plaza's roads off early, and Rule 3 then erases most of the city. So
+  // it is run again with the next seed until the streets fill COVERAGE of the cells they could
+  // reach, at most NETWORK_TRIES times; the fullest network is kept.
+  let arms: Uint8Array = new Uint8Array(cellCount);
+  let most = -1;
+  for (let attempt = 0; attempt < NETWORK_TRIES && most < COVERAGE * potential; attempt++) {
+    const solved = solve({ size, exists, edges, allowed, weight, start }, (seed ^ 0x51ed270b) + attempt * 0x6d2b79f5);
+    const used = keepConnected(solved.arms);
+    if (used > most) {
+      most = used;
+      arms = solved.arms;
     }
   }
-  const reached = new Uint8Array(cellCount);
-  const stack = [start];
-  reached[start] = 1;
-  while (stack.length) {
-    const c = stack.pop()!;
-    for (let d = 0; d < 4; d++) {
-      if (!((arms[c] >> d) & 1)) continue;
-      const nb = neighborCell(c, d);
-      if (nb < 0 || reached[nb] || edges[c * 4 + d] !== "shared") continue;
-      reached[nb] = 1;
-      stack.push(nb);
-    }
-  }
-  for (let c = 0; c < cellCount; c++) if (!reached[c]) arms[c] = 0;
 
   // Tiles to streets: polylines through cell centers and edge midpoints, from node to node.
   const degree = (c: number) => ((arms[c] & 1) + ((arms[c] >> 1) & 1) + ((arms[c] >> 2) & 1) + ((arms[c] >> 3) & 1));

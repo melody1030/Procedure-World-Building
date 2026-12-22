@@ -27,6 +27,9 @@ flowchart TB
   within the street grade; avenues run straight out of the plaza and off the island.
 - **Growth:** the collapse starts at the plaza and grows outward; streets not connected to it are
   erased, so the network is always one piece.
+- **Coverage:** a collapse can close the plaza's streets off early. If the streets fill less than
+  70% of the tiles they could reach, it is run again with another seed (at most 40 times), and the
+  fullest network is kept.
 
 ![The 12 street tiles, the 4 dead ends, and the rules: roads must meet roads across an edge, and no U-turns, 2 by 2 loops or staircases](../images/wfc-tiles.svg)
 
@@ -36,7 +39,8 @@ flowchart TB
 
 - **Districts** come from distance to the plaza, frontage, height and the river: a compact core,
   a commercial ring and avenue strips, industrial by the river and the exits, wealthy high
-  ground, megablocks elsewhere; parks are their own layer on hilly ground.
+  ground, megablocks elsewhere; parks are their own layer on hilly ground, each within 8 m of a
+  street.
 - **Lots** are cut along both sides of every street, so every lot fronts one: thin blocks get lots
   running through them, a second walk fills the gaps, corner pockets are packed with rectangles,
   and lots under 8 m are merged with a neighbor or given up.

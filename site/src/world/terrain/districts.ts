@@ -44,7 +44,8 @@ import type { Columns } from "./voxelize";
  *    3b. Parks, a layer of their own over the districts: PARKS_MIN to PARKS_MAX of them (the seed
  *    picks), each PARK_SIZE_MIN to PARK_SIZE_MAX, a whole rectangle (PARK_ASPECT_MIN to
  *    PARK_ASPECT_MAX long) at a spot on steep or hilly ground (plus slow noise) outside the core.
- *    Every park keeps at least PARK_APART of ground from every other; a spot that can't fit one,
+ *    Every park comes within PARK_STREET of a street, so people can walk to it, and keeps at
+ *    least PARK_APART of ground from every other; a spot that can't fit one,
  *    even shrunk to PARK_FILL of its size, is skipped for the next. Their free columns are claimed
  *    `park`, so no lot goes there. If the land runs out, there are fewer.
  * 4. Lots, as in Cities: Skylines' zoning: only along the streets, so every lot fronts one. Each
@@ -101,6 +102,8 @@ const PARKS_MAX = 6;
 const PARK_SIZE_MIN = 700;
 const PARK_SIZE_MAX = 1400;
 const PARK_APART = 25;
+/** How near a street (meters) a park must come, so people can walk to it. */
+const PARK_STREET = 8;
 /** A park is a rectangle, its long side this many times its short one (the seed picks). */
 const PARK_ASPECT_MIN = 1;
 const PARK_ASPECT_MAX = 2;
@@ -436,6 +439,11 @@ export function buildDistricts(seed: number, cols: Columns, streets: Streets, hu
     }
     return true;
   };
+  // Whether a rectangle of cells comes within PARK_STREET of a street.
+  const byStreet = (x0: number, z0: number, w: number, h: number) => {
+    for (let z = z0; z < z0 + h; z++) for (let x = x0; x < x0 + w; x++) if (roadDist[z * cells + x] <= PARK_STREET) return true;
+    return false;
+  };
   for (const start of outside) {
     if (parksLeft <= 0) break;
     if (isPark[start] || nearOther(start, -1)) continue;
@@ -459,7 +467,7 @@ export function buildDistricts(seed: number, cols: Columns, streets: Streets, hu
           for (const fx of [0.5, 0.25, 0.75]) {
             const x0 = sx - Math.round(w * fx);
             const z0 = sz - Math.round(h * fz);
-            if (fits(x0, z0, w, h, id)) {
+            if (fits(x0, z0, w, h, id) && byStreet(x0, z0, w, h)) {
               found = [x0, z0, w, h];
               break search;
             }
